@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeetCode #7: Valid Sudoku (LeetCode 36) - C++, Java, Python</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+<link rel="stylesheet" href="../leetcode/lc.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="breadcrumb"><a href="../index.html">🏠 Roadmap Home</a> / <a href="index.html">NeetCode 150</a> / Valid Sudoku</div>
+  <h1>🎯 Valid Sudoku</h1>
+  <p class="subtitle">NeetCode 150, problem 7 (Arrays &amp; Hashing) · LeetCode 36. Check that the filled cells of a 9x9 Sudoku board break no rule. Solutions in <strong>C++, Java and Python</strong>, from the simplest to the best, with dry runs and a real test report. <strong>Last reviewed: 30 November 2026</strong>.</p>
+  <div class="badge-row"><span class="diff Medium">Medium</span><span class="badge intermediate">Array</span><span class="badge intermediate">Hash Table</span><span class="badge intermediate">Matrix</span></div>
+  <p><a class="lc-button" href="https://leetcode.com/problems/valid-sudoku/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p>
+</header>
+<div class="layout">
+  <nav class="toc"><h3>On this page (12 sections)</h3><ol><li><a href="#statement">📝 Problem Statement</a></li><li><a href="#examples">💡 Examples and Constraints</a></li><li><a href="#think">🧠 How to Think About It (in Easy Words)</a></li><li><a href="#approach-1">🚀 Approach 1: Check Rows, Columns and Boxes Separately</a></li><li><a href="#approach-2">🚀 Approach 2: One Pass with 27 Sets</a></li><li><a href="#approach-3">🚀 Approach 3: Bitmasks Instead of Sets (Most Optimized)</a></li><li><a href="#compare">⚖️ Comparing the Approaches</a></li><li><a href="#insights">🔑 Key Insights</a></li><li><a href="#tests">🧪 Test Report (Run for Real)</a></li><li><a href="#mistakes">⚠️ Common Mistakes</a></li><li><a href="#related">🔭 Further Exploration: Related Problems</a></li><li><a href="#references">🔗 References and Tags</a></li></ol></nav>
+  <main>
+<section class="block" id="statement"><h2><span class="num">1</span> 📝 Problem Statement</h2><div class="callout tip"><strong>Wording note:</strong> LeetCode's own problem text is their copyright, so this page re-states the problem <em>in my own words</em> with the same task and the constraints as I know them. For the exact wording open the official problem: <a href="https://leetcode.com/problems/valid-sudoku/">LeetCode 36. Valid Sudoku</a> (the site blocks automated link checks, so this link was not verified by a script).</div><p><a class="lc-button" href="https://leetcode.com/problems/valid-sudoku/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p><div class="statement"><p><span class="diff Medium">Medium</span> &nbsp; Topics: Array, Hash Table, Matrix</p><p>You are given a <code>9 x 9</code> Sudoku board. Each cell holds a digit <code>'1'</code> to <code>'9'</code> or <code>'.'</code> (empty). Decide whether the <strong>filled</strong> cells are valid:</p><ul><li>no digit appears twice in a row,</li><li>no digit appears twice in a column,</li><li>no digit appears twice in any of the nine <code>3 x 3</code> boxes.</li></ul><p>A valid board does not have to be solvable.</p></div></section>
+<section class="block" id="examples"><h2><span class="num">2</span> 💡 Examples and Constraints</h2><p>The board used in Example 1 (a dot means an empty cell). Example 2 is the same board with the top-left <code>5</code> replaced by <code>8</code>.</p><pre><code>5 3 . | . 7 . | . . .
+6 . . | 1 9 5 | . . .
+. 9 8 | . . . | . 6 .
+------+-------+------
+8 . . | . 6 . | . . 3
+4 . . | 8 . 3 | . . 1
+7 . . | . 2 . | . . 6
+------+-------+------
+. 6 . | . . . | 2 8 .
+. . . | 4 1 9 | . . 5
+. . . | . 8 . | . 7 9</code></pre><div class="example"><div class="label">Example 1</div><p><strong>Input:</strong> <code>board = a partly filled board with no repeats</code><br><strong>Output:</strong> <code>true</code><br><strong>Explanation:</strong> No row, column or box contains the same digit twice.</p></div><div class="example"><div class="label">Example 2</div><p><strong>Input:</strong> <code>board = the same board with the top-left 5 changed to 8</code><br><strong>Output:</strong> <code>false</code><br><strong>Explanation:</strong> Now the top-left box contains two 8s.</p></div><details class="deepdive" open><summary>📖 Example breakdown (Example 2), step by step</summary><ul><li>The top-left cell is now <code>8</code>.</li><li>Row 2 of the top-left box already has an 8 at (2,2).</li><li>Two 8s in one 3x3 box (and column 0 has another 8 at (3,0)): invalid.</li><li><strong>Result:</strong> <code>false</code> ✅ (the expected output of Example 2)</li></ul></details><h3>⚠️ Constraints</h3><ul><li><code>board.length == 9</code></li><li><code>board[i].length == 9</code></li><li><code>board[i][j] is a digit 1-9 or '.'.</code></li></ul><p class="skip">Constraints are written from memory of the problem: check the official page if you need to be sure.</p></section>
+<section class="block" id="think"><h2><span class="num">3</span> 🧠 How to Think About It (in Easy Words)</h2><div class="callout life">There are only three kinds of groups: rows, columns and boxes. For each filled cell ask: <em>has this digit already been seen in my row, my column or my box?</em> The box number of cell (r, c) is <code>(r / 3) * 3 + c / 3</code>.</div><p>Below you will find <strong>3 approaches</strong>, from the simplest to the best. Each has the idea in plain words, its speed and memory cost, code in <strong>C++, Java and Python</strong> (click the tabs; your choice is remembered) and a <strong>dry run</strong> on a small input.</p></section>
+<section class="block" id="approach-1"><h2><span class="num">4</span> 🚀 Approach 1: Check Rows, Columns and Boxes Separately</h2><p class="meta"><span class="level">Simple</span></p><h3>💡 Intuition</h3><p>Make three passes: every row, every column, every box must have no repeated digit.</p><div class="callout life">Three inspectors: one checks the rows, one the columns, one the boxes.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>For i from 0 to 8 collect row i, column i and box i.</li><li>Remove the dots.</li><li>If any group has a repeat, return <code>false</code>.</li><li>Otherwise return <code>true</code>.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(1) (81 cells, three times)</td><td>27 groups of 9 cells</td></tr><tr><td>Space</td><td>O(1)</td><td>temporary groups of 9</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Very easy to explain.</td><td>Reads the board three times and repeats similar code.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+    bool unique(const vector&lt;char&gt;&amp; cells) {
+        unordered_set&lt;char&gt; seen;
+        for (char c : cells)
+            if (c != '.' &amp;&amp; !seen.insert(c).second) return false;
+        return true;
+    }
+public:
+    bool isValidSudoku(vector&lt;vector&lt;char&gt;&gt;&amp; board) {
+        for (int i = 0; i &lt; 9; i++) {
+            vector&lt;char&gt; row, col, box;
+            for (int j = 0; j &lt; 9; j++) {
+                row.push_back(board[i][j]);
+                col.push_back(board[j][i]);
+                box.push_back(board[3 * (i / 3) + j / 3][3 * (i % 3) + j % 3]);   // cell j of box i
+            }
+            if (!unique(row) || !unique(col) || !unique(box)) return false;
+        }
+        return true;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    private boolean unique(char[] cells) {
+        Set&lt;Character&gt; seen = new HashSet&lt;&gt;();
+        for (char c : cells)
+            if (c != '.' &amp;&amp; !seen.add(c)) return false;
+        return true;
+    }
+    public boolean isValidSudoku(char[][] board) {
+        for (int i = 0; i &lt; 9; i++) {
+            char[] row = new char[9], col = new char[9], box = new char[9];
+            for (int j = 0; j &lt; 9; j++) {
+                row[j] = board[i][j];
+                col[j] = board[j][i];
+                box[j] = board[3 * (i / 3) + j / 3][3 * (i % 3) + j % 3];   // cell j of box i
+            }
+            if (!unique(row) || !unique(col) || !unique(box)) return false;
+        }
+        return true;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def isValidSudoku(self, board: List[List[str]]) -&gt; bool:
+        def unique(cells):
+            digits = [c for c in cells if c != "."]
+            return len(digits) == len(set(digits))
+
+        for i in range(9):
+            row = board[i]
+            col = [board[j][i] for j in range(9)]
+            box = [board[3 * (i // 3) + j // 3][3 * (i % 3) + j % 3] for j in range(9)]   # cell j of box i
+            if not (unique(row) and unique(col) and unique(box)):
+                return False
+        return True</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>board = the second example (shown in the Examples section)</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>i</th><th>row i repeats?</th><th>column i repeats?</th><th>box i repeats?</th></tr><tr><td>0</td><td>no</td><td>yes: two 8s in column 0</td><td>yes: two 8s in box 0</td></tr></table></div><p><strong>Result:</strong> <code>false</code> The board is the second example (top-left changed to 8).</p></details></section>
+<section class="block" id="approach-2"><h2><span class="num">5</span> 🚀 Approach 2: One Pass with 27 Sets</h2><p class="meta"><span class="level">Optimized</span></p><h3>💡 Intuition</h3><p>Keep a set for each row, column and box. Visit every filled cell once; if its digit is already in one of its three sets, the board is invalid.</p><div class="callout life">Each row, column and box keeps its own guest list.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Create sets for 9 rows, 9 columns and 9 boxes.</li><li>Skip empty cells.</li><li>If the digit is in any of its three sets, return <code>false</code>.</li><li>Otherwise add it to all three.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(1) (81 cells)</td><td>81 cells with O(1) set operations</td></tr><tr><td>Space</td><td>O(1) (27 sets)</td><td>at most 27 small sets</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>One pass and stops at the first conflict.</td><td>27 sets to set up.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    bool isValidSudoku(vector&lt;vector&lt;char&gt;&gt;&amp; board) {
+        unordered_set&lt;char&gt; rows[9], cols[9], boxes[9];
+        for (int r = 0; r &lt; 9; r++) {
+            for (int c = 0; c &lt; 9; c++) {
+                char d = board[r][c];
+                if (d == '.') continue;
+                int b = (r / 3) * 3 + c / 3;                   // which box
+                if (!rows[r].insert(d).second) return false;
+                if (!cols[c].insert(d).second) return false;
+                if (!boxes[b].insert(d).second) return false;
+            }
+        }
+        return true;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public boolean isValidSudoku(char[][] board) {
+        Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+        for (int r = 0; r &lt; 9; r++) {
+            for (int c = 0; c &lt; 9; c++) {
+                char d = board[r][c];
+                if (d == '.') continue;
+                if (!seen.add("row" + r + ":" + d)) return false;
+                if (!seen.add("col" + c + ":" + d)) return false;
+                if (!seen.add("box" + (r / 3) * 3 + "-" + c / 3 + ":" + d)) return false;
+            }
+        }
+        return true;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def isValidSudoku(self, board: List[List[str]]) -&gt; bool:
+        rows = [set() for _ in range(9)]
+        cols = [set() for _ in range(9)]
+        boxes = [set() for _ in range(9)]
+        for r in range(9):
+            for c in range(9):
+                d = board[r][c]
+                if d == ".":
+                    continue
+                b = (r // 3) * 3 + c // 3               # which box
+                if d in rows[r] or d in cols[c] or d in boxes[b]:
+                    return False
+                rows[r].add(d)
+                cols[c].add(d)
+                boxes[b].add(d)
+        return True</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>board = the second example (shown in the Examples section)</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>cell</th><th>digit</th><th>check</th><th>result</th></tr><tr><td>(0,0)</td><td>8</td><td>new everywhere</td><td>add</td></tr><tr><td>(0,1)</td><td>3</td><td>new</td><td>add</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><td>(2,2)</td><td>8</td><td>8 already in box 0</td><td>return false</td></tr></table></div><p><strong>Result:</strong> <code>false</code> Only the first and the failing cells are shown.</p></details></section>
+<section class="block" id="approach-3"><h2><span class="num">6</span> 🚀 Approach 3: Bitmasks Instead of Sets (Most Optimized)</h2><p class="meta"><span class="level">Most optimized</span></p><h3>💡 Intuition</h3><p>Remember the digits of each row, column and box as bits of one integer: bit d is on when digit d was seen.</p><div class="callout life">Instead of a guest list, nine light switches per group: if the switch is already on, there is a repeat.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Keep 27 integers starting at 0.</li><li>For each digit build the bit 1 &lt;&lt; (digit - 1).</li><li>If the bit is already on in the row, column or box, return <code>false</code>.</li><li>Otherwise switch it on in all three.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(1) (81 cells)</td><td>81 cells with bit operations</td></tr><tr><td>Space</td><td>O(1) (27 integers)</td><td>27 integers</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Smallest and fastest.</td><td>Bit operations are less familiar.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    bool isValidSudoku(vector&lt;vector&lt;char&gt;&gt;&amp; board) {
+        int rows[9] = {0}, cols[9] = {0}, boxes[9] = {0};
+        for (int r = 0; r &lt; 9; r++) {
+            for (int c = 0; c &lt; 9; c++) {
+                if (board[r][c] == '.') continue;
+                int bit = 1 &lt;&lt; (board[r][c] - '1');            // one bit per digit
+                int b = (r / 3) * 3 + c / 3;
+                if ((rows[r] | cols[c] | boxes[b]) &amp; bit) return false;
+                rows[r] |= bit;
+                cols[c] |= bit;
+                boxes[b] |= bit;
+            }
+        }
+        return true;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public boolean isValidSudoku(char[][] board) {
+        int[] rows = new int[9], cols = new int[9], boxes = new int[9];
+        for (int r = 0; r &lt; 9; r++) {
+            for (int c = 0; c &lt; 9; c++) {
+                if (board[r][c] == '.') continue;
+                int bit = 1 &lt;&lt; (board[r][c] - '1');            // one bit per digit
+                int b = (r / 3) * 3 + c / 3;
+                if (((rows[r] | cols[c] | boxes[b]) &amp; bit) != 0) return false;
+                rows[r] |= bit;
+                cols[c] |= bit;
+                boxes[b] |= bit;
+            }
+        }
+        return true;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def isValidSudoku(self, board: List[List[str]]) -&gt; bool:
+        rows, cols, boxes = [0] * 9, [0] * 9, [0] * 9
+        for r in range(9):
+            for c in range(9):
+                if board[r][c] == ".":
+                    continue
+                bit = 1 &lt;&lt; (int(board[r][c]) - 1)       # one bit per digit
+                b = (r // 3) * 3 + c // 3
+                if (rows[r] | cols[c] | boxes[b]) &amp; bit:
+                    return False
+                rows[r] |= bit
+                cols[c] |= bit
+                boxes[b] |= bit
+        return True</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>board = the second example (shown in the Examples section)</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>cell</th><th>digit</th><th>bit</th><th>rows|cols|boxes &amp; bit</th><th>result</th></tr><tr><td>(0,0)</td><td>8</td><td>10000000</td><td>0</td><td>set bits</td></tr><tr><td>(2,2)</td><td>8</td><td>10000000</td><td>not 0 (box 0)</td><td>return false</td></tr></table></div><p><strong>Result:</strong> <code>false</code> Only the first and the failing cells are shown.</p></details></section>
+<section class="block" id="compare"><h2><span class="num">7</span> ⚖️ Comparing the Approaches</h2><table class=""><tr><th>Approach</th><th>Level</th><th>Time</th><th>Extra space</th></tr><tr><td>1. Check Rows, Columns and Boxes Separately</td><td>Simple</td><td>O(1) (81 cells, three times)</td><td>O(1)</td></tr><tr><td>2. One Pass with 27 Sets</td><td>Optimized</td><td>O(1) (81 cells)</td><td>O(1) (27 sets)</td></tr><tr><td>3. Bitmasks Instead of Sets (Most Optimized)</td><td>Most optimized</td><td>O(1) (81 cells)</td><td>O(1) (27 integers)</td></tr></table><p><strong>Which one should I write in an interview?</strong> Say the simplest idea out loud first (it proves you understand the problem), then explain the improvement and write the best one you can explain clearly. The last approach here is <em>Bitmasks Instead of Sets (Most Optimized)</em>.</p></section>
+<section class="block" id="insights"><h2><span class="num">8</span> 🔑 Key Insights</h2><ul><li><strong>Box index = (row / 3) * 3 + col / 3</strong> is the key trick.</li><li>The board size is fixed, so every approach is constant time.</li><li>Bitmasks are a compact set when values are small (here 1..9).</li></ul></section>
+<section class="block" id="tests"><h2><span class="num">9</span> 🧪 Test Report (Run for Real)</h2><div class="callout warn"><strong>Not submitted to LeetCode.</strong> I cannot log in to or submit to LeetCode from here, so I cannot honestly say 'Accepted'. What I <em>can</em> say: every approach in every language was compiled and run on the same <strong>603 correctness tests</strong> plus 2 larger performance inputs, and these results are real.</div><ul><li>The tests hand-made edge cases and generated inputs. The expected answers come from a separate Python reference.</li><li>Tools (30 November 2026, one Windows laptop): C++17 with g++ (Rev11, Built by MSYS2 project) 15.2.0, -std=c++17 -O2 -Wall -Wextra -static (no warnings); Java: javac 25.0.1, -Xlint:all (no warnings); Python 3.14.2.</li><li><strong>The tests can fail:</strong> to be sure the tests are not empty promises, I deliberately broke approach 2's box formula and the tests noticed: 371 of 603 tests failed (232 passed); the correct code passes all 603.</li><li>The code shown above is the <em>same text</em> that was tested: the test program is built from it automatically.</li></ul><table class=""><tr><th>Approach</th><th>C++ (tests passed)</th><th>Java (tests passed)</th><th>Python (tests passed)</th></tr><tr><td>1. Check Rows, Columns and Boxes Separately</td><td><span class="pass">603/603</span><br><span class="skip">largest input size 81: 0.1 ms total, 2/2 ok</span></td><td><span class="pass">603/603</span><br><span class="skip">largest input size 81: 0.0 ms total, 2/2 ok</span></td><td><span class="pass">603/603</span><br><span class="skip">largest input size 81: 0.1 ms total, 2/2 ok</span></td></tr><tr><td>2. One Pass with 27 Sets</td><td><span class="pass">603/603</span><br><span class="skip">largest input size 81: 0.0 ms total, 2/2 ok</span></td><td><span class="pass">603/603</span><br><span class="skip">largest input size 81: 0.1 ms total, 2/2 ok</span></td><td><span class="pass">603/603</span><br><span class="skip">largest input size 81: 0.1 ms total, 2/2 ok</span></td></tr><tr><td>3. Bitmasks Instead of Sets (Most Optimized)</td><td><span class="pass">603/603</span><br><span class="skip">largest input size 81: 0.0 ms total, 2/2 ok</span></td><td><span class="pass">603/603</span><br><span class="skip">largest input size 81: 0.0 ms total, 2/2 ok</span></td><td><span class="pass">603/603</span><br><span class="skip">largest input size 81: 0.1 ms total, 2/2 ok</span></td></tr></table><p>Times are from one run each and include reading the input in that language: compare approaches <em>within one language</em>, not languages with each other, and do not read them as LeetCode runtimes.</p></section>
+<section class="block" id="mistakes"><h2><span class="num">10</span> ⚠️ Common Mistakes</h2><ul><li>Wrong box formula: it is <code>(r / 3) * 3 + c / 3</code> with integer division.</li><li>Counting '.' as a repeated digit.</li><li>Trying to solve the Sudoku: validity does not require solvability.</li><li>Using one set for all rows (each row needs its own).</li></ul></section>
+<section class="block" id="related"><h2><span class="num">11</span> 🔭 Further Exploration: Related Problems</h2><ul><li>LeetCode 37: Sudoku Solver</li><li><a href="0217-contains-duplicate.html">LeetCode 217: Contains Duplicate</a> <span class="skip">(solved on this site)</span></li><li>LeetCode 73: Set Matrix Zeroes</li><li>LeetCode 51: N-Queens</li></ul></section>
+<section class="block" id="references"><h2><span class="num">12</span> 🔗 References and Tags</h2><ul><li><strong>Official problem (exact wording):</strong> <a href="https://leetcode.com/problems/valid-sudoku/" target="_blank" rel="noopener">LeetCode 36. Valid Sudoku</a> <span class="skip">(not checked by script)</span></li><li><a href="https://en.wikipedia.org/wiki/Sudoku">Sudoku (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Mask_(computing)">Mask (computing) (Wikipedia)</a></li></ul><p><strong>Tags:</strong> <span class="diff Medium">Medium</span> <span class="tg-chip">#Arrays &amp; Hashing</span><span class="tg-chip">#Array</span><span class="tg-chip">#Hash Table</span><span class="tg-chip">#Matrix</span></p><p class="skip">Company tags are not listed because they cannot be verified.</p></section>
+  </main>
+</div>
+<div class="page-nav"><a href="0238-product-of-array-except-self.html">⬅ #6 Product of Array Except Self</a><a href="index.html">NeetCode list</a><a href="0271-encode-and-decode-strings.html">#8 Encode and Decode Strings ➜</a></div>
+<script src="../leetcode/lc.js"></script>
+</body>
+</html>

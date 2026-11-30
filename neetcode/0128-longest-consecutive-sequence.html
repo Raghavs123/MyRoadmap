@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeetCode #9: Longest Consecutive Sequence (LeetCode 128) - C++, Java, Python</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+<link rel="stylesheet" href="../leetcode/lc.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="breadcrumb"><a href="../index.html">🏠 Roadmap Home</a> / <a href="index.html">NeetCode 150</a> / Longest Consecutive Sequence</div>
+  <h1>🎯 Longest Consecutive Sequence</h1>
+  <p class="subtitle">NeetCode 150, problem 9 (Arrays &amp; Hashing) · LeetCode 128. Find the longest run of consecutive integers hidden in an unsorted array. Solutions in <strong>C++, Java and Python</strong>, from the simplest to the best, with dry runs and a real test report. <strong>Last reviewed: 30 November 2026</strong>.</p>
+  <div class="badge-row"><span class="diff Medium">Medium</span><span class="badge intermediate">Array</span><span class="badge intermediate">Hash Table</span><span class="badge intermediate">Union Find</span></div>
+  <p><a class="lc-button" href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p>
+</header>
+<div class="layout">
+  <nav class="toc"><h3>On this page (12 sections)</h3><ol><li><a href="#statement">📝 Problem Statement</a></li><li><a href="#examples">💡 Examples and Constraints</a></li><li><a href="#think">🧠 How to Think About It (in Easy Words)</a></li><li><a href="#approach-1">🚀 Approach 1: Brute Force: Search the Array for Each Next Number</a></li><li><a href="#approach-2">🚀 Approach 2: Sort and Count Runs</a></li><li><a href="#approach-3">🚀 Approach 3: Hash Set, Count Only from Run Starts (Most Optimized)</a></li><li><a href="#compare">⚖️ Comparing the Approaches</a></li><li><a href="#insights">🔑 Key Insights</a></li><li><a href="#tests">🧪 Test Report (Run for Real)</a></li><li><a href="#mistakes">⚠️ Common Mistakes</a></li><li><a href="#related">🔭 Further Exploration: Related Problems</a></li><li><a href="#references">🔗 References and Tags</a></li></ol></nav>
+  <main>
+<section class="block" id="statement"><h2><span class="num">1</span> 📝 Problem Statement</h2><div class="callout tip"><strong>Wording note:</strong> LeetCode's own problem text is their copyright, so this page re-states the problem <em>in my own words</em> with the same task and the constraints as I know them. For the exact wording open the official problem: <a href="https://leetcode.com/problems/longest-consecutive-sequence/">LeetCode 128. Longest Consecutive Sequence</a> (the site blocks automated link checks, so this link was not verified by a script).</div><p><a class="lc-button" href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p><div class="statement"><p><span class="diff Medium">Medium</span> &nbsp; Topics: Array, Hash Table, Union Find</p><p>Given an unsorted array of integers <code>nums</code>, return the length of the <strong>longest sequence of consecutive numbers</strong> (like 5, 6, 7, 8) that can be formed from its elements. The numbers may appear anywhere in the array.</p><p>Your algorithm must run in <strong>O(n)</strong> time.</p></div></section>
+<section class="block" id="examples"><h2><span class="num">2</span> 💡 Examples and Constraints</h2><div class="example"><div class="label">Example 1</div><p><strong>Input:</strong> <code>nums = [100,4,200,1,3,2]</code><br><strong>Output:</strong> <code>4</code><br><strong>Explanation:</strong> The run 1, 2, 3, 4 has length 4.</p></div><div class="example"><div class="label">Example 2</div><p><strong>Input:</strong> <code>nums = [0,3,7,2,5,8,4,6,0,1]</code><br><strong>Output:</strong> <code>9</code><br><strong>Explanation:</strong> The run 0 to 8 has length 9.</p></div><div class="example"><div class="label">Example 3</div><p><strong>Input:</strong> <code>nums = [1,0,1,2]</code><br><strong>Output:</strong> <code>3</code><br><strong>Explanation:</strong> The run 0, 1, 2; the repeated 1 counts once.</p></div><details class="deepdive" open><summary>📖 Example breakdown (Example 1), step by step</summary><ul><li>Set: {100, 4, 200, 1, 3, 2}.</li><li>Starts (no left neighbour): 100, 200 and 1.</li><li>From 1 we find 2, 3, 4: length 4. The others have length 1.</li><li><strong>Result:</strong> <code>4</code> ✅ (the expected output of Example 1)</li></ul></details><h3>⚠️ Constraints</h3><ul><li><code>0 &lt;= nums.length &lt;= 10<sup>5</sup></code></li><li><code>-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></code></li></ul><p class="skip">Constraints are written from memory of the problem: check the official page if you need to be sure.</p></section>
+<section class="block" id="think"><h2><span class="num">3</span> 🧠 How to Think About It (in Easy Words)</h2><div class="callout life">Put every number in a set. A run can only <strong>start</strong> at a number x whose neighbour x - 1 is missing. From each start, count upwards while the next number exists. Every number is visited at most twice, so the whole job is linear.</div><p>Below you will find <strong>3 approaches</strong>, from the simplest to the best. Each has the idea in plain words, its speed and memory cost, code in <strong>C++, Java and Python</strong> (click the tabs; your choice is remembered) and a <strong>dry run</strong> on a small input.</p></section>
+<section class="block" id="approach-1"><h2><span class="num">4</span> 🚀 Approach 1: Brute Force: Search the Array for Each Next Number</h2><p class="meta"><span class="level">Brute force</span></p><h3>💡 Intuition</h3><p>From every element, keep looking for the next value with a linear search through the array and count how far you get.</p><div class="callout life">For each runner, search the whole stadium again and again for the runner with the next number.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>For each x set length to 1.</li><li>While x + length is found by linear search, increase length.</li><li>Keep the maximum.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n<sup>3</sup>) worst case</td><td>each of n starts may step n times and each search costs n</td></tr><tr><td>Space</td><td>O(1)</td><td>only counters</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>No extra data structures.</td><td>Far too slow for long arrays.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    int longestConsecutive(vector&lt;int&gt;&amp; nums) {
+        int best = 0;
+        for (int x : nums) {
+            int len = 1;
+            while (find(nums.begin(), nums.end(), x + len) != nums.end()) len++;   // linear search
+            best = max(best, len);
+        }
+        return best;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    private boolean contains(int[] nums, int v) {
+        for (int x : nums) if (x == v) return true;            // linear search
+        return false;
+    }
+    public int longestConsecutive(int[] nums) {
+        int best = 0;
+        for (int x : nums) {
+            int len = 1;
+            while (contains(nums, x + len)) len++;
+            best = Math.max(best, len);
+        }
+        return best;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def longestConsecutive(self, nums: List[int]) -&gt; int:
+        best = 0
+        for x in nums:
+            length = 1
+            while x + length in nums:                   # linear search through the list
+                length += 1
+            best = max(best, length)
+        return best</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>nums = [100,4,200,1,3,2]</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>x</th><th>values found upward</th><th>length</th><th>best</th></tr><tr><td>100</td><td>100</td><td>1</td><td>1</td></tr><tr><td>4</td><td>4</td><td>1</td><td>1</td></tr><tr><td>200</td><td>200</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1, 2, 3, 4</td><td>4</td><td>4</td></tr><tr><td>3</td><td>3, 4</td><td>2</td><td>4</td></tr><tr><td>2</td><td>2, 3, 4</td><td>3</td><td>4</td></tr></table></div><p><strong>Result:</strong> <code>4</code></p></details></section>
+<section class="block" id="approach-2"><h2><span class="num">5</span> 🚀 Approach 2: Sort and Count Runs</h2><p class="meta"><span class="level">Optimized</span></p><h3>💡 Intuition</h3><p>Sort the numbers. Walk through them: a number that is one more than the previous extends the run, an equal number changes nothing, anything else starts a new run.</p><div class="callout life">Line the numbers up and walk along them counting unbroken stretches.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Return 0 for an empty array.</li><li>Sort.</li><li>Extend the run on +1, ignore repeats, restart otherwise.</li><li>Return the longest run.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n log n)</td><td>sorting dominates</td></tr><tr><td>Space</td><td>O(1) extra</td><td>in-place sort</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Simple and quick in practice.</td><td>Does not meet the O(n) requirement.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    int longestConsecutive(vector&lt;int&gt;&amp; nums) {
+        if (nums.empty()) return 0;
+        sort(nums.begin(), nums.end());
+        int best = 1, len = 1;
+        for (size_t i = 1; i &lt; nums.size(); i++) {
+            if (nums[i] == nums[i - 1]) continue;              // a repeat changes nothing
+            len = (nums[i] == nums[i - 1] + 1) ? len + 1 : 1;
+            best = max(best, len);
+        }
+        return best;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public int longestConsecutive(int[] nums) {
+        if (nums.length == 0) return 0;
+        Arrays.sort(nums);
+        int best = 1, len = 1;
+        for (int i = 1; i &lt; nums.length; i++) {
+            if (nums[i] == nums[i - 1]) continue;              // a repeat changes nothing
+            len = (nums[i] == nums[i - 1] + 1) ? len + 1 : 1;
+            best = Math.max(best, len);
+        }
+        return best;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def longestConsecutive(self, nums: List[int]) -&gt; int:
+        if not nums:
+            return 0
+        nums.sort()
+        best = length = 1
+        for i in range(1, len(nums)):
+            if nums[i] == nums[i - 1]:
+                continue                                # a repeat changes nothing
+            length = length + 1 if nums[i] == nums[i - 1] + 1 else 1
+            best = max(best, length)
+        return best</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>nums = [100,4,200,1,3,2]</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>value (sorted)</th><th>relation to previous</th><th>run length</th><th>best</th></tr><tr><td>1</td><td>start</td><td>1</td><td>1</td></tr><tr><td>2</td><td>+1</td><td>2</td><td>2</td></tr><tr><td>3</td><td>+1</td><td>3</td><td>3</td></tr><tr><td>4</td><td>+1</td><td>4</td><td>4</td></tr><tr><td>100</td><td>gap</td><td>1</td><td>4</td></tr><tr><td>200</td><td>gap</td><td>1</td><td>4</td></tr></table></div><p><strong>Result:</strong> <code>4</code></p></details></section>
+<section class="block" id="approach-3"><h2><span class="num">6</span> 🚀 Approach 3: Hash Set, Count Only from Run Starts (Most Optimized)</h2><p class="meta"><span class="level">Most optimized</span></p><h3>💡 Intuition</h3><p>Put all numbers in a set. Only for numbers without a left neighbour (x - 1 missing) count x, x + 1, x + 2, ... while they are in the set.</p><div class="callout life">Only the first runner of each team calls out and counts the team members behind them.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Put all numbers in a set.</li><li>Skip x if x - 1 is in the set.</li><li>Count upward from x.</li><li>Keep the maximum.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n) on average</td><td>each number is part of exactly one counting walk</td></tr><tr><td>Space</td><td>O(n)</td><td>the set of up to n numbers</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Meets the requirement; each number is counted once.</td><td>Without the 'run start' check it degrades to O(n<sup>2</sup>).</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    int longestConsecutive(vector&lt;int&gt;&amp; nums) {
+        unordered_set&lt;int&gt; s(nums.begin(), nums.end());
+        int best = 0;
+        for (int x : s) {
+            if (s.count(x - 1)) continue;                      // not the start of a run
+            int len = 1;
+            while (s.count(x + len)) len++;
+            best = max(best, len);
+        }
+        return best;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public int longestConsecutive(int[] nums) {
+        Set&lt;Integer&gt; s = new HashSet&lt;&gt;();
+        for (int x : nums) s.add(x);
+        int best = 0;
+        for (int x : s) {
+            if (s.contains(x - 1)) continue;                   // not the start of a run
+            int len = 1;
+            while (s.contains(x + len)) len++;
+            best = Math.max(best, len);
+        }
+        return best;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def longestConsecutive(self, nums: List[int]) -&gt; int:
+        s = set(nums)
+        best = 0
+        for x in s:
+            if x - 1 in s:
+                continue                                # not the start of a run
+            length = 1
+            while x + length in s:
+                length += 1
+            best = max(best, length)
+        return best</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>nums = [100,4,200,1,3,2]</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>x</th><th>is x-1 in the set?</th><th>run counted</th><th>best</th></tr><tr><td>1</td><td>no: start</td><td>1,2,3,4 = 4</td><td>4</td></tr><tr><td>2</td><td>yes: skip</td><td>-</td><td>4</td></tr><tr><td>3</td><td>yes: skip</td><td>-</td><td>4</td></tr><tr><td>4</td><td>yes: skip</td><td>-</td><td>4</td></tr><tr><td>100</td><td>no: start</td><td>1</td><td>4</td></tr><tr><td>200</td><td>no: start</td><td>1</td><td>4</td></tr></table></div><p><strong>Result:</strong> <code>4</code> A set has no fixed order; the rows are shown sorted for clarity.</p></details></section>
+<section class="block" id="compare"><h2><span class="num">7</span> ⚖️ Comparing the Approaches</h2><table class=""><tr><th>Approach</th><th>Level</th><th>Time</th><th>Extra space</th></tr><tr><td>1. Brute Force: Search the Array for Each Next Number</td><td>Brute force</td><td>O(n<sup>3</sup>) worst case</td><td>O(1)</td></tr><tr><td>2. Sort and Count Runs</td><td>Optimized</td><td>O(n log n)</td><td>O(1) extra</td></tr><tr><td>3. Hash Set, Count Only from Run Starts (Most Optimized)</td><td>Most optimized</td><td>O(n) on average</td><td>O(n)</td></tr></table><p><strong>Which one should I write in an interview?</strong> Say the simplest idea out loud first (it proves you understand the problem), then explain the improvement and write the best one you can explain clearly. The last approach here is <em>Hash Set, Count Only from Run Starts (Most Optimized)</em>.</p></section>
+<section class="block" id="insights"><h2><span class="num">8</span> 🔑 Key Insights</h2><ul><li><strong>Only begin counting at the start of a run.</strong> This single check gives O(n).</li><li>Duplicates disappear in a set but must be skipped in the sorted version.</li><li>A set can answer 'is x + 1 here?' in constant average time.</li></ul></section>
+<section class="block" id="tests"><h2><span class="num">9</span> 🧪 Test Report (Run for Real)</h2><div class="callout warn"><strong>Not submitted to LeetCode.</strong> I cannot log in to or submit to LeetCode from here, so I cannot honestly say 'Accepted'. What I <em>can</em> say: every approach in every language was compiled and run on the same <strong>428 correctness tests</strong> plus 6 larger performance inputs, and these results are real.</div><ul><li>The tests include every example shown above, hand-made edge cases and generated inputs. The expected answers come from a separate Python reference, and on 428 of those tests a second, brute-force checker agreed with it.</li><li>Tools (30 November 2026, one Windows laptop): C++17 with g++ (Rev11, Built by MSYS2 project) 15.2.0, -std=c++17 -O2 -Wall -Wextra -static (no warnings); Java: javac 25.0.1, -Xlint:all (no warnings); Python 3.14.2.</li><li><strong>The tests can fail:</strong> to be sure the tests are not empty promises, I deliberately broke approach 3's 'run start' test (it now skips numbers that have a right neighbour) and the tests noticed: 239 of 428 tests failed (189 passed); the correct code passes all 428.</li><li>The code shown above is the <em>same text</em> that was tested: the test program is built from it automatically.</li></ul><table class=""><tr><th>Approach</th><th>C++ (tests passed)</th><th>Java (tests passed)</th><th>Python (tests passed)</th></tr><tr><td>1. Brute Force: Search the Array for Each Next Number</td><td><span class="pass">428/428</span><br><span class="skip">largest input size 3,000: 6185.5 ms total, 3/3 ok</span></td><td><span class="pass">428/428</span><br><span class="skip">largest input size 3,000: 4728.0 ms total, 3/3 ok</span></td><td><span class="pass">428/428</span><br><span class="skip">largest input size 400: 10.0 ms total, 1/1 ok</span></td></tr><tr><td>2. Sort and Count Runs</td><td><span class="pass">428/428</span><br><span class="skip">largest input size 100,000: 41.2 ms total, 6/6 ok</span></td><td><span class="pass">428/428</span><br><span class="skip">largest input size 100,000: 100.5 ms total, 6/6 ok</span></td><td><span class="pass">428/428</span><br><span class="skip">largest input size 100,000: 390.5 ms total, 6/6 ok</span></td></tr><tr><td>3. Hash Set, Count Only from Run Starts (Most Optimized)</td><td><span class="pass">428/428</span><br><span class="skip">largest input size 100,000: 142.8 ms total, 6/6 ok</span></td><td><span class="pass">428/428</span><br><span class="skip">largest input size 100,000: 102.0 ms total, 6/6 ok</span></td><td><span class="pass">428/428</span><br><span class="skip">largest input size 100,000: 220.3 ms total, 6/6 ok</span></td></tr></table><p>Large inputs that an approach is <em>too slow for by design</em> were not run for it: C++ approach 1 (above size 3,000); Java approach 1 (above size 3,000); Python approach 1 (above size 400).</p><p>Times are from one run each and include reading the input in that language: compare approaches <em>within one language</em>, not languages with each other, and do not read them as LeetCode runtimes.</p></section>
+<section class="block" id="mistakes"><h2><span class="num">10</span> ⚠️ Common Mistakes</h2><ul><li>Counting from every number (not only run starts), which becomes quadratic.</li><li>Looping over <code>nums</code> instead of the set, so repeats redo the same long run.</li><li>Counting duplicates in the sorted version.</li><li>Returning 1 for an empty array instead of 0.</li></ul></section>
+<section class="block" id="related"><h2><span class="num">11</span> 🔭 Further Exploration: Related Problems</h2><ul><li><a href="0217-contains-duplicate.html">LeetCode 217: Contains Duplicate</a> <span class="skip">(solved on this site)</span></li><li>LeetCode 298: Binary Tree Longest Consecutive Sequence</li><li>LeetCode 674: Longest Continuous Increasing Subsequence</li><li>LeetCode 547: Number of Provinces</li></ul></section>
+<section class="block" id="references"><h2><span class="num">12</span> 🔗 References and Tags</h2><ul><li><strong>Official problem (exact wording):</strong> <a href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" rel="noopener">LeetCode 128. Longest Consecutive Sequence</a> <span class="skip">(not checked by script)</span></li><li><a href="https://en.wikipedia.org/wiki/Hash_table">Hash table (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Disjoint-set_data_structure">Disjoint-set data structure (Wikipedia)</a></li></ul><p><strong>Tags:</strong> <span class="diff Medium">Medium</span> <span class="tg-chip">#Arrays &amp; Hashing</span><span class="tg-chip">#Array</span><span class="tg-chip">#Hash Table</span><span class="tg-chip">#Union Find</span></p><p class="skip">Company tags are not listed because they cannot be verified.</p></section>
+  </main>
+</div>
+<div class="page-nav"><a href="0271-encode-and-decode-strings.html">⬅ #8 Encode and Decode Strings</a><a href="index.html">NeetCode list</a><a href="0125-valid-palindrome.html">#10 Valid Palindrome ➜</a></div>
+<script src="../leetcode/lc.js"></script>
+</body>
+</html>

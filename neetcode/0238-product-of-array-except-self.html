@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeetCode #6: Product of Array Except Self (LeetCode 238) - C++, Java, Python</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+<link rel="stylesheet" href="../leetcode/lc.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="breadcrumb"><a href="../index.html">🏠 Roadmap Home</a> / <a href="index.html">NeetCode 150</a> / Product of Array Except Self</div>
+  <h1>🎯 Product of Array Except Self</h1>
+  <p class="subtitle">NeetCode 150, problem 6 (Arrays &amp; Hashing) · LeetCode 238. For each position, multiply every other element, without using division. Solutions in <strong>C++, Java and Python</strong>, from the simplest to the best, with dry runs and a real test report. <strong>Last reviewed: 30 November 2026</strong>.</p>
+  <div class="badge-row"><span class="diff Medium">Medium</span><span class="badge intermediate">Array</span><span class="badge intermediate">Prefix Sum</span></div>
+  <p><a class="lc-button" href="https://leetcode.com/problems/product-of-array-except-self/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p>
+</header>
+<div class="layout">
+  <nav class="toc"><h3>On this page (12 sections)</h3><ol><li><a href="#statement">📝 Problem Statement</a></li><li><a href="#examples">💡 Examples and Constraints</a></li><li><a href="#think">🧠 How to Think About It (in Easy Words)</a></li><li><a href="#approach-1">🚀 Approach 1: Brute Force: Multiply the Others Each Time</a></li><li><a href="#approach-2">🚀 Approach 2: Prefix and Suffix Arrays</a></li><li><a href="#approach-3">🚀 Approach 3: Two Sweeps with O(1) Extra Space (Most Optimized)</a></li><li><a href="#compare">⚖️ Comparing the Approaches</a></li><li><a href="#insights">🔑 Key Insights</a></li><li><a href="#tests">🧪 Test Report (Run for Real)</a></li><li><a href="#mistakes">⚠️ Common Mistakes</a></li><li><a href="#related">🔭 Further Exploration: Related Problems</a></li><li><a href="#references">🔗 References and Tags</a></li></ol></nav>
+  <main>
+<section class="block" id="statement"><h2><span class="num">1</span> 📝 Problem Statement</h2><div class="callout tip"><strong>Wording note:</strong> LeetCode's own problem text is their copyright, so this page re-states the problem <em>in my own words</em> with the same task and the constraints as I know them. For the exact wording open the official problem: <a href="https://leetcode.com/problems/product-of-array-except-self/">LeetCode 238. Product of Array Except Self</a> (the site blocks automated link checks, so this link was not verified by a script).</div><p><a class="lc-button" href="https://leetcode.com/problems/product-of-array-except-self/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p><div class="statement"><p><span class="diff Medium">Medium</span> &nbsp; Topics: Array, Prefix Sum</p><p>Given an integer array <code>nums</code>, return an array <code>answer</code> where <code>answer[i]</code> is the product of <strong>all elements except <code>nums[i]</code></strong>.</p><p>The product of any prefix or suffix of <code>nums</code> fits in a 32-bit integer. You must run in O(n) time and <strong>must not use division</strong>.</p></div></section>
+<section class="block" id="examples"><h2><span class="num">2</span> 💡 Examples and Constraints</h2><div class="example"><div class="label">Example 1</div><p><strong>Input:</strong> <code>nums = [1,2,3,4]</code><br><strong>Output:</strong> <code>[24,12,8,6]</code><br><strong>Explanation:</strong> For position 0: 2*3*4 = 24, and so on.</p></div><div class="example"><div class="label">Example 2</div><p><strong>Input:</strong> <code>nums = [-1,1,0,-3,3]</code><br><strong>Output:</strong> <code>[0,0,9,0,0]</code><br><strong>Explanation:</strong> Only the position of the single zero gets a non-zero product.</p></div><details class="deepdive" open><summary>📖 Example breakdown (Example 1), step by step</summary><ul><li>Left products: [1, 1, 2, 6].</li><li>Right products: [24, 12, 4, 1].</li><li>Multiply position by position: [24, 12, 8, 6].</li><li><strong>Result:</strong> <code>[24,12,8,6]</code> ✅ (the expected output of Example 1)</li></ul></details><h3>⚠️ Constraints</h3><ul><li><code>2 &lt;= nums.length &lt;= 10<sup>5</sup></code></li><li><code>-30 &lt;= nums[i] &lt;= 30</code></li><li><code>The product of any prefix or suffix of nums fits in a 32-bit integer.</code></li></ul><p class="skip">Constraints are written from memory of the problem: check the official page if you need to be sure.</p><div class="callout tip"><strong>Follow-up:</strong> Can you solve it with O(1) extra space? (The output array does not count.)</div></section>
+<section class="block" id="think"><h2><span class="num">3</span> 🧠 How to Think About It (in Easy Words)</h2><div class="callout life">The product of everything except position i is <strong>(product of everything on the left) × (product of everything on the right)</strong>. Compute the left products in one sweep and the right products in a second sweep. To save memory, store the left products in the output and keep the right product in a single variable.</div><p>Below you will find <strong>3 approaches</strong>, from the simplest to the best. Each has the idea in plain words, its speed and memory cost, code in <strong>C++, Java and Python</strong> (click the tabs; your choice is remembered) and a <strong>dry run</strong> on a small input.</p></section>
+<section class="block" id="approach-1"><h2><span class="num">4</span> 🚀 Approach 1: Brute Force: Multiply the Others Each Time</h2><p class="meta"><span class="level">Brute force</span></p><h3>💡 Intuition</h3><p>For every position, loop over all other positions and multiply.</p><div class="callout life">Each person asks everyone else for their number and multiplies them, one person at a time.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>For each i start with product 1.</li><li>Multiply every nums[j] with j != i.</li><li>Store it in answer[i].</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n<sup>2</sup>)</td><td>n positions times n - 1 multiplications</td></tr><tr><td>Space</td><td>O(1) extra</td><td>only the output</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Obvious and division-free.</td><td>Too slow for large n (and does not meet the O(n) requirement).</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    vector&lt;int&gt; productExceptSelf(vector&lt;int&gt;&amp; nums) {
+        int n = nums.size();
+        vector&lt;int&gt; answer(n, 1);
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; n; j++)
+                if (j != i) answer[i] *= nums[j];
+        return answer;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int[] answer = new int[n];
+        for (int i = 0; i &lt; n; i++) {
+            int p = 1;
+            for (int j = 0; j &lt; n; j++)
+                if (j != i) p *= nums[j];
+            answer[i] = p;
+        }
+        return answer;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def productExceptSelf(self, nums: List[int]) -&gt; List[int]:
+        answer = []
+        for i in range(len(nums)):
+            p = 1
+            for j, x in enumerate(nums):
+                if j != i:
+                    p *= x
+            answer.append(p)
+        return answer</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>nums = [1,2,3,4]</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>i</th><th>product of the others</th><th>answer[i]</th></tr><tr><td>0</td><td>2*3*4</td><td>24</td></tr><tr><td>1</td><td>1*3*4</td><td>12</td></tr><tr><td>2</td><td>1*2*4</td><td>8</td></tr><tr><td>3</td><td>1*2*3</td><td>6</td></tr></table></div><p><strong>Result:</strong> <code>[24,12,8,6]</code></p></details></section>
+<section class="block" id="approach-2"><h2><span class="num">5</span> 🚀 Approach 2: Prefix and Suffix Arrays</h2><p class="meta"><span class="level">Optimized</span></p><h3>💡 Intuition</h3><p>Build <code>left[i]</code> = product of elements before i and <code>right[i]</code> = product after i. Then <code>answer[i] = left[i] * right[i]</code>.</p><div class="callout life">Two runners walk the row from both ends, each leaving a note with the running product at every seat.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Fill left[i] from left to right.</li><li>Fill right[i] from right to left.</li><li>Multiply the two for every i.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n)</td><td>three linear passes</td></tr><tr><td>Space</td><td>O(n)</td><td>two extra arrays of size n</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Clear and linear.</td><td>Two extra arrays.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    vector&lt;int&gt; productExceptSelf(vector&lt;int&gt;&amp; nums) {
+        int n = nums.size();
+        vector&lt;int&gt; left(n, 1), right(n, 1), answer(n);
+        for (int i = 1; i &lt; n; i++) left[i] = left[i - 1] * nums[i - 1];
+        for (int i = n - 2; i &gt;= 0; i--) right[i] = right[i + 1] * nums[i + 1];
+        for (int i = 0; i &lt; n; i++) answer[i] = left[i] * right[i];
+        return answer;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int[] left = new int[n], right = new int[n], answer = new int[n];
+        left[0] = 1;
+        for (int i = 1; i &lt; n; i++) left[i] = left[i - 1] * nums[i - 1];
+        right[n - 1] = 1;
+        for (int i = n - 2; i &gt;= 0; i--) right[i] = right[i + 1] * nums[i + 1];
+        for (int i = 0; i &lt; n; i++) answer[i] = left[i] * right[i];
+        return answer;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def productExceptSelf(self, nums: List[int]) -&gt; List[int]:
+        n = len(nums)
+        left, right = [1] * n, [1] * n
+        for i in range(1, n):
+            left[i] = left[i - 1] * nums[i - 1]         # everything before i
+        for i in range(n - 2, -1, -1):
+            right[i] = right[i + 1] * nums[i + 1]       # everything after i
+        return [left[i] * right[i] for i in range(n)]</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>nums = [1,2,3,4]</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>i</th><th>left[i]</th><th>right[i]</th><th>answer[i]</th></tr><tr><td>0</td><td>1</td><td>24</td><td>24</td></tr><tr><td>1</td><td>1</td><td>12</td><td>12</td></tr><tr><td>2</td><td>2</td><td>4</td><td>8</td></tr><tr><td>3</td><td>6</td><td>1</td><td>6</td></tr></table></div><p><strong>Result:</strong> <code>[24,12,8,6]</code></p></details></section>
+<section class="block" id="approach-3"><h2><span class="num">6</span> 🚀 Approach 3: Two Sweeps with O(1) Extra Space (Most Optimized)</h2><p class="meta"><span class="level">Most optimized</span></p><h3>💡 Intuition</h3><p>First sweep: write the left product into <code>answer</code>. Second sweep from the right: multiply each entry by a running right product, then update that product.</p><div class="callout life">One runner writes the left products on the board; the second walks back and multiplies in the right product kept in their head.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Fill answer with the left products.</li><li>Walk from the right with right = 1.</li><li>Multiply answer[i] by right, then multiply right by nums[i].</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n)</td><td>two linear passes</td></tr><tr><td>Space</td><td>O(1) extra</td><td>one variable besides the output</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Meets the follow-up.</td><td>The order of 'multiply, then update' must be exact.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    vector&lt;int&gt; productExceptSelf(vector&lt;int&gt;&amp; nums) {
+        int n = nums.size();
+        vector&lt;int&gt; answer(n, 1);
+        for (int i = 1; i &lt; n; i++) answer[i] = answer[i - 1] * nums[i - 1];   // left products
+        int right = 1;
+        for (int i = n - 1; i &gt;= 0; i--) {
+            answer[i] *= right;                                // multiply by everything after i
+            right *= nums[i];                                  // then include nums[i]
+        }
+        return answer;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int[] answer = new int[n];
+        answer[0] = 1;
+        for (int i = 1; i &lt; n; i++) answer[i] = answer[i - 1] * nums[i - 1];   // left products
+        int right = 1;
+        for (int i = n - 1; i &gt;= 0; i--) {
+            answer[i] *= right;                                // multiply by everything after i
+            right *= nums[i];                                  // then include nums[i]
+        }
+        return answer;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def productExceptSelf(self, nums: List[int]) -&gt; List[int]:
+        n = len(nums)
+        answer = [1] * n
+        for i in range(1, n):
+            answer[i] = answer[i - 1] * nums[i - 1]     # left products
+        right = 1
+        for i in range(n - 1, -1, -1):
+            answer[i] *= right                          # multiply by everything after i
+            right *= nums[i]                            # then include nums[i]
+        return answer</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>nums = [1,2,3,4]</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>i (right to left)</th><th>answer[i] before (left product)</th><th>right</th><th>answer[i] after</th></tr><tr><td>3</td><td>6</td><td>1</td><td>6</td></tr><tr><td>2</td><td>2</td><td>4</td><td>8</td></tr><tr><td>1</td><td>1</td><td>12</td><td>12</td></tr><tr><td>0</td><td>1</td><td>24</td><td>24</td></tr></table></div><p><strong>Result:</strong> <code>[24,12,8,6]</code></p></details></section>
+<section class="block" id="compare"><h2><span class="num">7</span> ⚖️ Comparing the Approaches</h2><table class=""><tr><th>Approach</th><th>Level</th><th>Time</th><th>Extra space</th></tr><tr><td>1. Brute Force: Multiply the Others Each Time</td><td>Brute force</td><td>O(n<sup>2</sup>)</td><td>O(1) extra</td></tr><tr><td>2. Prefix and Suffix Arrays</td><td>Optimized</td><td>O(n)</td><td>O(n)</td></tr><tr><td>3. Two Sweeps with O(1) Extra Space (Most Optimized)</td><td>Most optimized</td><td>O(n)</td><td>O(1) extra</td></tr></table><p><strong>Which one should I write in an interview?</strong> Say the simplest idea out loud first (it proves you understand the problem), then explain the improvement and write the best one you can explain clearly. The last approach here is <em>Two Sweeps with O(1) Extra Space (Most Optimized)</em>.</p></section>
+<section class="block" id="insights"><h2><span class="num">8</span> 🔑 Key Insights</h2><ul><li><strong>Answer = left product × right product.</strong> Prefix thinking removes the need for division.</li><li>One zero: only that position is non-zero. Two or more zeros: everything is zero.</li><li>The output array can hold the left products, saving memory.</li></ul></section>
+<section class="block" id="tests"><h2><span class="num">9</span> 🧪 Test Report (Run for Real)</h2><div class="callout warn"><strong>Not submitted to LeetCode.</strong> I cannot log in to or submit to LeetCode from here, so I cannot honestly say 'Accepted'. What I <em>can</em> say: every approach in every language was compiled and run on the same <strong>427 correctness tests</strong> plus 5 larger performance inputs, and these results are real.</div><ul><li>The tests include every example shown above, hand-made edge cases and generated inputs. The expected answers come from a separate Python reference, and on 427 of those tests a second, brute-force checker agreed with it.</li><li>Tools (30 November 2026, one Windows laptop): C++17 with g++ (Rev11, Built by MSYS2 project) 15.2.0, -std=c++17 -O2 -Wall -Wextra -static (no warnings); Java: javac 25.0.1, -Xlint:all (no warnings); Python 3.14.2.</li><li><strong>The tests can fail:</strong> to be sure the tests are not empty promises, I deliberately broke approach 3 by updating the running product before using it and the tests noticed: 354 of 427 tests failed (73 passed); the correct code passes all 427.</li><li>The code shown above is the <em>same text</em> that was tested: the test program is built from it automatically.</li></ul><table class=""><tr><th>Approach</th><th>C++ (tests passed)</th><th>Java (tests passed)</th><th>Python (tests passed)</th></tr><tr><td>1. Brute Force: Multiply the Others Each Time</td><td><span class="pass">427/427</span><br><span class="skip">largest input size 20,000: 1135.6 ms total, 2/2 ok</span></td><td><span class="pass">427/427</span><br><span class="skip">largest input size 20,000: 895.1 ms total, 2/2 ok</span></td><td><span class="pass">427/427</span><br><span class="skip">largest input size 2,000: 600.6 ms total, 1/1 ok</span></td></tr><tr><td>2. Prefix and Suffix Arrays</td><td><span class="pass">427/427</span><br><span class="skip">largest input size 100,000: 10.7 ms total, 5/5 ok</span></td><td><span class="pass">427/427</span><br><span class="skip">largest input size 100,000: 8.0 ms total, 5/5 ok</span></td><td><span class="pass">427/427</span><br><span class="skip">largest input size 100,000: 241.1 ms total, 5/5 ok</span></td></tr><tr><td>3. Two Sweeps with O(1) Extra Space (Most Optimized)</td><td><span class="pass">427/427</span><br><span class="skip">largest input size 100,000: 2.3 ms total, 5/5 ok</span></td><td><span class="pass">427/427</span><br><span class="skip">largest input size 100,000: 2.8 ms total, 5/5 ok</span></td><td><span class="pass">427/427</span><br><span class="skip">largest input size 100,000: 242.5 ms total, 5/5 ok</span></td></tr></table><p>Large inputs that an approach is <em>too slow for by design</em> were not run for it: C++ approach 1 (above size 20,000); Java approach 1 (above size 20,000); Python approach 1 (above size 2,000).</p><p>Times are from one run each and include reading the input in that language: compare approaches <em>within one language</em>, not languages with each other, and do not read them as LeetCode runtimes.</p></section>
+<section class="block" id="mistakes"><h2><span class="num">10</span> ⚠️ Common Mistakes</h2><ul><li>Using division (not allowed, and it breaks when there is a zero).</li><li>Updating the running right product before multiplying (includes nums[i] itself).</li><li>Forgetting that two zeros make every answer zero.</li><li>Off-by-one in the left array: left[i] uses nums[i - 1].</li></ul></section>
+<section class="block" id="related"><h2><span class="num">11</span> 🔭 Further Exploration: Related Problems</h2><ul><li><a href="0042-trapping-rain-water.html">LeetCode 42: Trapping Rain Water</a> <span class="skip">(solved on this site)</span></li><li>LeetCode 152: Maximum Product Subarray</li><li>LeetCode 303: Range Sum Query - Immutable</li><li>LeetCode 2256: Minimum Average Difference</li></ul></section>
+<section class="block" id="references"><h2><span class="num">12</span> 🔗 References and Tags</h2><ul><li><strong>Official problem (exact wording):</strong> <a href="https://leetcode.com/problems/product-of-array-except-self/" target="_blank" rel="noopener">LeetCode 238. Product of Array Except Self</a> <span class="skip">(not checked by script)</span></li><li><a href="https://en.wikipedia.org/wiki/Prefix_sum">Prefix sum (Wikipedia)</a></li></ul><p><strong>Tags:</strong> <span class="diff Medium">Medium</span> <span class="tg-chip">#Arrays &amp; Hashing</span><span class="tg-chip">#Array</span><span class="tg-chip">#Prefix Sum</span></p><p class="skip">Company tags are not listed because they cannot be verified.</p></section>
+  </main>
+</div>
+<div class="page-nav"><a href="0347-top-k-frequent-elements.html">⬅ #5 Top K Frequent Elements</a><a href="index.html">NeetCode list</a><a href="0036-valid-sudoku.html">#7 Valid Sudoku ➜</a></div>
+<script src="../leetcode/lc.js"></script>
+</body>
+</html>

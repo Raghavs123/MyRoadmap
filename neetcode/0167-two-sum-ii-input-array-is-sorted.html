@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeetCode #11: Two Sum II - Input Array Is Sorted (LeetCode 167) - C++, Java, Python</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+<link rel="stylesheet" href="../leetcode/lc.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="breadcrumb"><a href="../index.html">🏠 Roadmap Home</a> / <a href="index.html">NeetCode 150</a> / Two Sum II - Input Array Is Sorted</div>
+  <h1>🎯 Two Sum II - Input Array Is Sorted</h1>
+  <p class="subtitle">NeetCode 150, problem 11 (Two Pointers) · LeetCode 167. Find two numbers in a sorted array that add up to the target, using constant extra space. Solutions in <strong>C++, Java and Python</strong>, from the simplest to the best, with dry runs and a real test report. <strong>Last reviewed: 30 November 2026</strong>.</p>
+  <div class="badge-row"><span class="diff Medium">Medium</span><span class="badge intermediate">Array</span><span class="badge intermediate">Two Pointers</span><span class="badge intermediate">Binary Search</span></div>
+  <p><a class="lc-button" href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p>
+</header>
+<div class="layout">
+  <nav class="toc"><h3>On this page (12 sections)</h3><ol><li><a href="#statement">📝 Problem Statement</a></li><li><a href="#examples">💡 Examples and Constraints</a></li><li><a href="#think">🧠 How to Think About It (in Easy Words)</a></li><li><a href="#approach-1">🚀 Approach 1: Brute Force: Try All Pairs</a></li><li><a href="#approach-2">🚀 Approach 2: Binary Search for the Partner</a></li><li><a href="#approach-3">🚀 Approach 3: Two Pointers from Both Ends (Most Optimized)</a></li><li><a href="#compare">⚖️ Comparing the Approaches</a></li><li><a href="#insights">🔑 Key Insights</a></li><li><a href="#tests">🧪 Test Report (Run for Real)</a></li><li><a href="#mistakes">⚠️ Common Mistakes</a></li><li><a href="#related">🔭 Further Exploration: Related Problems</a></li><li><a href="#references">🔗 References and Tags</a></li></ol></nav>
+  <main>
+<section class="block" id="statement"><h2><span class="num">1</span> 📝 Problem Statement</h2><div class="callout tip"><strong>Wording note:</strong> LeetCode's own problem text is their copyright, so this page re-states the problem <em>in my own words</em> with the same task and the constraints as I know them. For the exact wording open the official problem: <a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/">LeetCode 167. Two Sum II - Input Array Is Sorted</a> (the site blocks automated link checks, so this link was not verified by a script).</div><p><a class="lc-button" href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p><div class="statement"><p><span class="diff Medium">Medium</span> &nbsp; Topics: Array, Two Pointers, Binary Search</p><p>You are given a <strong>1-indexed</strong> array <code>numbers</code> sorted in non-decreasing order. Find two different positions whose numbers add up to <code>target</code> and return them as <code>[index1, index2]</code> with <code>1 &lt;= index1 &lt; index2</code>.</p><p>There is <strong>exactly one solution</strong>, you may not use the same element twice, and you must use only <strong>constant extra space</strong>.</p></div></section>
+<section class="block" id="examples"><h2><span class="num">2</span> 💡 Examples and Constraints</h2><div class="example"><div class="label">Example 1</div><p><strong>Input:</strong> <code>numbers = [2,7,11,15], target = 9</code><br><strong>Output:</strong> <code>[1,2]</code><br><strong>Explanation:</strong> 2 + 7 = 9, at positions 1 and 2.</p></div><div class="example"><div class="label">Example 2</div><p><strong>Input:</strong> <code>numbers = [2,3,4], target = 6</code><br><strong>Output:</strong> <code>[1,3]</code><br><strong>Explanation:</strong> 2 + 4 = 6.</p></div><div class="example"><div class="label">Example 3</div><p><strong>Input:</strong> <code>numbers = [-1,0], target = -1</code><br><strong>Output:</strong> <code>[1,2]</code><br><strong>Explanation:</strong> -1 + 0 = -1.</p></div><details class="deepdive" open><summary>📖 Example breakdown (Example 1), step by step</summary><ul><li>Start: 2 + 15 = 17 &gt; 9, drop 15.</li><li>2 + 11 = 13 &gt; 9, drop 11.</li><li>2 + 7 = 9: found, positions 1 and 2.</li><li><strong>Result:</strong> <code>[1,2]</code> ✅ (the expected output of Example 1)</li></ul></details><h3>⚠️ Constraints</h3><ul><li><code>2 &lt;= numbers.length &lt;= 3 * 10<sup>4</sup></code></li><li><code>-1000 &lt;= numbers[i] &lt;= 1000</code></li><li><code>numbers is sorted in non-decreasing order.</code></li><li><code>-1000 &lt;= target &lt;= 1000</code></li><li><code>Exactly one solution exists.</code></li></ul><p class="skip">Constraints are written from memory of the problem: check the official page if you need to be sure.</p></section>
+<section class="block" id="think"><h2><span class="num">3</span> 🧠 How to Think About It (in Easy Words)</h2><div class="callout life">The array is <strong>sorted</strong>, so we can steer. Start with the smallest and the largest number. If their sum is too big, the largest number can never help, so drop it. If too small, drop the smallest. Each step removes one number, so we find the pair in one pass.</div><p>Below you will find <strong>3 approaches</strong>, from the simplest to the best. Each has the idea in plain words, its speed and memory cost, code in <strong>C++, Java and Python</strong> (click the tabs; your choice is remembered) and a <strong>dry run</strong> on a small input.</p></section>
+<section class="block" id="approach-1"><h2><span class="num">4</span> 🚀 Approach 1: Brute Force: Try All Pairs</h2><p class="meta"><span class="level">Brute force</span></p><h3>💡 Intuition</h3><p>Check every pair of positions until the sum equals the target.</p><div class="callout life">Try every pair of coins until the total is right.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Loop over i, then over j after i.</li><li>If numbers[i] + numbers[j] == target, return [i+1, j+1].</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n<sup>2</sup>)</td><td>all pairs in the worst case</td></tr><tr><td>Space</td><td>O(1)</td><td>two indices</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Needs no sorting property.</td><td>Too slow for large arrays and wastes the sorted order.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; numbers, int target) {
+        int n = numbers.size();
+        for (int i = 0; i &lt; n; i++)
+            for (int j = i + 1; j &lt; n; j++)
+                if (numbers[i] + numbers[j] == target) return {i + 1, j + 1};   // 1-indexed
+        return {};
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+        for (int i = 0; i &lt; numbers.length; i++)
+            for (int j = i + 1; j &lt; numbers.length; j++)
+                if (numbers[i] + numbers[j] == target) return new int[]{i + 1, j + 1};   // 1-indexed
+        return new int[0];
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def twoSum(self, numbers: List[int], target: int) -&gt; List[int]:
+        n = len(numbers)
+        for i in range(n):
+            for j in range(i + 1, n):
+                if numbers[i] + numbers[j] == target:
+                    return [i + 1, j + 1]               # 1-indexed
+        return []</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>numbers = [2,7,11,15], target = 9</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>i</th><th>j</th><th>sum</th><th>result</th></tr><tr><td>0</td><td>1</td><td>9</td><td>equals 9: return [1, 2]</td></tr></table></div><p><strong>Result:</strong> <code>[1,2]</code></p></details></section>
+<section class="block" id="approach-2"><h2><span class="num">5</span> 🚀 Approach 2: Binary Search for the Partner</h2><p class="meta"><span class="level">Optimized</span></p><h3>💡 Intuition</h3><p>For each number, binary search the part to its right for <code>target - number</code>.</p><div class="callout life">For each coin, look up its partner in a sorted price list by halving.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>For each i compute need = target - numbers[i].</li><li>Binary search need to the right of i.</li><li>Return the 1-based positions when found.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n log n)</td><td>n binary searches of log n steps</td></tr><tr><td>Space</td><td>O(1)</td><td>a few indices</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Uses the sorted order.</td><td>Still a log factor slower than two pointers.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; numbers, int target) {
+        int n = numbers.size();
+        for (int i = 0; i &lt; n; i++) {
+            int need = target - numbers[i];
+            int lo = i + 1, hi = n - 1;
+            while (lo &lt;= hi) {
+                int mid = (lo + hi) / 2;
+                if (numbers[mid] == need) return {i + 1, mid + 1};
+                if (numbers[mid] &lt; need) lo = mid + 1;
+                else hi = mid - 1;
+            }
+        }
+        return {};
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+        int n = numbers.length;
+        for (int i = 0; i &lt; n; i++) {
+            int need = target - numbers[i];
+            int lo = i + 1, hi = n - 1;
+            while (lo &lt;= hi) {
+                int mid = (lo + hi) / 2;
+                if (numbers[mid] == need) return new int[]{i + 1, mid + 1};
+                if (numbers[mid] &lt; need) lo = mid + 1;
+                else hi = mid - 1;
+            }
+        }
+        return new int[0];
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def twoSum(self, numbers: List[int], target: int) -&gt; List[int]:
+        n = len(numbers)
+        for i in range(n):
+            need = target - numbers[i]
+            lo, hi = i + 1, n - 1
+            while lo &lt;= hi:
+                mid = (lo + hi) // 2
+                if numbers[mid] == need:
+                    return [i + 1, mid + 1]
+                if numbers[mid] &lt; need:
+                    lo = mid + 1
+                else:
+                    hi = mid - 1
+        return []</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>numbers = [2,3,4], target = 6</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>i</th><th>need</th><th>search (lo, mid, hi)</th><th>result</th></tr><tr><td>0</td><td>4</td><td>(1, 1, 2): 3 &lt; 4</td><td>lo = 2</td></tr><tr><td>0</td><td>4</td><td>(2, 2, 2): 4 == 4</td><td>return [1, 3]</td></tr></table></div><p><strong>Result:</strong> <code>[1,3]</code></p></details></section>
+<section class="block" id="approach-3"><h2><span class="num">6</span> 🚀 Approach 3: Two Pointers from Both Ends (Most Optimized)</h2><p class="meta"><span class="level">Most optimized</span></p><h3>💡 Intuition</h3><p>Start at both ends. If the sum is below the target move <code>left</code> right; if above move <code>right</code> left; if equal return the 1-indexed positions.</p><div class="callout life">A see-saw: too light, swap the small weight for a heavier one; too heavy, swap the big one for a lighter one.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Put left at 0 and right at n - 1.</li><li>Compare the sum with the target.</li><li>Too small: left++. Too big: right--.</li><li>Equal: return left+1 and right+1.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n)</td><td>each step removes one element</td></tr><tr><td>Space</td><td>O(1)</td><td>two indices</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>One pass and constant space, exactly what the problem asks.</td><td>Only works because the array is sorted.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; numbers, int target) {
+        int left = 0, right = (int)numbers.size() - 1;
+        while (left &lt; right) {
+            int sum = numbers[left] + numbers[right];
+            if (sum == target) return {left + 1, right + 1};
+            if (sum &lt; target) left++;                          // need a bigger number
+            else right--;                                      // need a smaller number
+        }
+        return {};
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+        int left = 0, right = numbers.length - 1;
+        while (left &lt; right) {
+            int sum = numbers[left] + numbers[right];
+            if (sum == target) return new int[]{left + 1, right + 1};
+            if (sum &lt; target) left++;                          // need a bigger number
+            else right--;                                      // need a smaller number
+        }
+        return new int[0];
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def twoSum(self, numbers: List[int], target: int) -&gt; List[int]:
+        left, right = 0, len(numbers) - 1
+        while left &lt; right:
+            total = numbers[left] + numbers[right]
+            if total == target:
+                return [left + 1, right + 1]
+            if total &lt; target:
+                left += 1                               # need a bigger number
+            else:
+                right -= 1                              # need a smaller number
+        return []</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>numbers = [2,3,4], target = 6</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>left</th><th>right</th><th>sum</th><th>action</th></tr><tr><td>0</td><td>2</td><td>2 + 4 = 6</td><td>return [1, 3]</td></tr></table></div><p><strong>Result:</strong> <code>[1,3]</code></p><p><strong>Sample:</strong> <code>numbers = [2,7,11,15], target = 18</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>left</th><th>right</th><th>sum</th><th>action</th></tr><tr><td>0</td><td>3</td><td>17</td><td>too small: left++</td></tr><tr><td>1</td><td>3</td><td>22</td><td>too big: right--</td></tr><tr><td>1</td><td>2</td><td>18</td><td>return [2, 3]</td></tr></table></div><p><strong>Result:</strong> <code>[2,3]</code></p></details></section>
+<section class="block" id="compare"><h2><span class="num">7</span> ⚖️ Comparing the Approaches</h2><table class=""><tr><th>Approach</th><th>Level</th><th>Time</th><th>Extra space</th></tr><tr><td>1. Brute Force: Try All Pairs</td><td>Brute force</td><td>O(n<sup>2</sup>)</td><td>O(1)</td></tr><tr><td>2. Binary Search for the Partner</td><td>Optimized</td><td>O(n log n)</td><td>O(1)</td></tr><tr><td>3. Two Pointers from Both Ends (Most Optimized)</td><td>Most optimized</td><td>O(n)</td><td>O(1)</td></tr></table><p><strong>Which one should I write in an interview?</strong> Say the simplest idea out loud first (it proves you understand the problem), then explain the improvement and write the best one you can explain clearly. The last approach here is <em>Two Pointers from Both Ends (Most Optimized)</em>.</p></section>
+<section class="block" id="insights"><h2><span class="num">8</span> 🔑 Key Insights</h2><ul><li><strong>Sorted data lets you decide which side to discard.</strong></li><li>The same two-pointer walk is the core of 3Sum.</li><li>With n = 30,000 the brute force can need about 450 million pair checks.</li></ul></section>
+<section class="block" id="tests"><h2><span class="num">9</span> 🧪 Test Report (Run for Real)</h2><div class="callout warn"><strong>Not submitted to LeetCode.</strong> I cannot log in to or submit to LeetCode from here, so I cannot honestly say 'Accepted'. What I <em>can</em> say: every approach in every language was compiled and run on the same <strong>450 correctness tests</strong> plus 3 larger performance inputs, and these results are real.</div><ul><li>The tests include every example shown above, hand-made edge cases and generated inputs. The expected answers come from a separate Python reference.</li><li>Tools (30 November 2026, one Windows laptop): C++17 with g++ (Rev11, Built by MSYS2 project) 15.2.0, -std=c++17 -O2 -Wall -Wextra -static (no warnings); Java: javac 25.0.1, -Xlint:all (no warnings); Python 3.14.2.</li><li><strong>The tests can fail:</strong> to be sure the tests are not empty promises, I deliberately broke approach 3 so a too-small sum moves the wrong pointer and the tests noticed: 344 of 450 tests failed (106 passed); the correct code passes all 450.</li><li>The code shown above is the <em>same text</em> that was tested: the test program is built from it automatically.</li></ul><table class=""><tr><th>Approach</th><th>C++ (tests passed)</th><th>Java (tests passed)</th><th>Python (tests passed)</th></tr><tr><td>1. Brute Force: Try All Pairs</td><td><span class="pass">450/450</span><br><span class="skip">largest input size 30,000: 792.7 ms total, 3/3 ok</span></td><td><span class="pass">450/450</span><br><span class="skip">largest input size 30,000: 302.2 ms total, 3/3 ok</span></td><td><span class="pass">450/450</span><br><span class="skip">largest input size 3,000: 587.4 ms total, 1/1 ok</span></td></tr><tr><td>2. Binary Search for the Partner</td><td><span class="pass">450/450</span><br><span class="skip">largest input size 30,000: 0.9 ms total, 3/3 ok</span></td><td><span class="pass">450/450</span><br><span class="skip">largest input size 30,000: 9.7 ms total, 3/3 ok</span></td><td><span class="pass">450/450</span><br><span class="skip">largest input size 30,000: 124.0 ms total, 3/3 ok</span></td></tr><tr><td>3. Two Pointers from Both Ends (Most Optimized)</td><td><span class="pass">450/450</span><br><span class="skip">largest input size 30,000: 0.1 ms total, 3/3 ok</span></td><td><span class="pass">450/450</span><br><span class="skip">largest input size 30,000: 0.2 ms total, 3/3 ok</span></td><td><span class="pass">450/450</span><br><span class="skip">largest input size 30,000: 7.2 ms total, 3/3 ok</span></td></tr></table><p>Large inputs that an approach is <em>too slow for by design</em> were not run for it: Python approach 1 (above size 3,000).</p><p>Times are from one run each and include reading the input in that language: compare approaches <em>within one language</em>, not languages with each other, and do not read them as LeetCode runtimes.</p></section>
+<section class="block" id="mistakes"><h2><span class="num">10</span> ⚠️ Common Mistakes</h2><ul><li>Returning 0-based positions instead of 1-based.</li><li>Using a hash map: it works but breaks the constant-space requirement.</li><li>Letting <code>left == right</code> (using one element twice).</li><li>In binary search, searching the whole array so the same element is reused.</li></ul></section>
+<section class="block" id="related"><h2><span class="num">11</span> 🔭 Further Exploration: Related Problems</h2><ul><li><a href="../leetcode/0001-two-sum.html">LeetCode 1: Two Sum</a> <span class="skip">(solved on this site)</span></li><li><a href="../leetcode/0015-3sum.html">LeetCode 15: 3Sum</a> <span class="skip">(solved on this site)</span></li><li><a href="../leetcode/0018-4sum.html">LeetCode 18: 4Sum</a> <span class="skip">(solved on this site)</span></li><li>LeetCode 653: Two Sum IV - Input is a BST</li></ul></section>
+<section class="block" id="references"><h2><span class="num">12</span> 🔗 References and Tags</h2><ul><li><strong>Official problem (exact wording):</strong> <a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank" rel="noopener">LeetCode 167. Two Sum II - Input Array Is Sorted</a> <span class="skip">(not checked by script)</span></li><li><a href="https://en.wikipedia.org/wiki/Binary_search_algorithm">Binary search algorithm (Wikipedia)</a></li><li><a href="../leetcode/0001-two-sum.html">Two Sum (this site)</a></li></ul><p><strong>Tags:</strong> <span class="diff Medium">Medium</span> <span class="tg-chip">#Two Pointers</span><span class="tg-chip">#Array</span><span class="tg-chip">#Two Pointers</span><span class="tg-chip">#Binary Search</span></p><p class="skip">Company tags are not listed because they cannot be verified.</p></section>
+  </main>
+</div>
+<div class="page-nav"><a href="0125-valid-palindrome.html">⬅ #10 Valid Palindrome</a><a href="index.html">NeetCode list</a><a href="../leetcode/0015-3sum.html">#12 3Sum ➜</a></div>
+<script src="../leetcode/lc.js"></script>
+</body>
+</html>

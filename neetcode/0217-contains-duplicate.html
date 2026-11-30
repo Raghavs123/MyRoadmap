@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeetCode #1: Contains Duplicate (LeetCode 217) - C++, Java, Python</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+<link rel="stylesheet" href="../leetcode/lc.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="breadcrumb"><a href="../index.html">🏠 Roadmap Home</a> / <a href="index.html">NeetCode 150</a> / Contains Duplicate</div>
+  <h1>🎯 Contains Duplicate</h1>
+  <p class="subtitle">NeetCode 150, problem 1 (Arrays &amp; Hashing) · LeetCode 217. Find out whether any value appears at least twice. Solutions in <strong>C++, Java and Python</strong>, from the simplest to the best, with dry runs and a real test report. <strong>Last reviewed: 30 November 2026</strong>.</p>
+  <div class="badge-row"><span class="diff Easy">Easy</span><span class="badge intermediate">Array</span><span class="badge intermediate">Hash Table</span><span class="badge intermediate">Sorting</span></div>
+  <p><a class="lc-button" href="https://leetcode.com/problems/contains-duplicate/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p>
+</header>
+<div class="layout">
+  <nav class="toc"><h3>On this page (12 sections)</h3><ol><li><a href="#statement">📝 Problem Statement</a></li><li><a href="#examples">💡 Examples and Constraints</a></li><li><a href="#think">🧠 How to Think About It (in Easy Words)</a></li><li><a href="#approach-1">🚀 Approach 1: Brute Force: Compare Every Pair</a></li><li><a href="#approach-2">🚀 Approach 2: Sort, Then Compare Neighbours</a></li><li><a href="#approach-3">🚀 Approach 3: Hash Set of Numbers Seen (Most Optimized)</a></li><li><a href="#compare">⚖️ Comparing the Approaches</a></li><li><a href="#insights">🔑 Key Insights</a></li><li><a href="#tests">🧪 Test Report (Run for Real)</a></li><li><a href="#mistakes">⚠️ Common Mistakes</a></li><li><a href="#related">🔭 Further Exploration: Related Problems</a></li><li><a href="#references">🔗 References and Tags</a></li></ol></nav>
+  <main>
+<section class="block" id="statement"><h2><span class="num">1</span> 📝 Problem Statement</h2><div class="callout tip"><strong>Wording note:</strong> LeetCode's own problem text is their copyright, so this page re-states the problem <em>in my own words</em> with the same task and the constraints as I know them. For the exact wording open the official problem: <a href="https://leetcode.com/problems/contains-duplicate/">LeetCode 217. Contains Duplicate</a> (the site blocks automated link checks, so this link was not verified by a script).</div><p><a class="lc-button" href="https://leetcode.com/problems/contains-duplicate/" target="_blank" rel="noopener">Open on LeetCode ↗</a></p><div class="statement"><p><span class="diff Easy">Easy</span> &nbsp; Topics: Array, Hash Table, Sorting</p><p>Given an integer array <code>nums</code>, return <code>true</code> if <strong>some value appears at least twice</strong>, and <code>false</code> if every element is different.</p></div></section>
+<section class="block" id="examples"><h2><span class="num">2</span> 💡 Examples and Constraints</h2><div class="example"><div class="label">Example 1</div><p><strong>Input:</strong> <code>nums = [1,2,3,1]</code><br><strong>Output:</strong> <code>true</code><br><strong>Explanation:</strong> The value 1 appears at positions 0 and 3.</p></div><div class="example"><div class="label">Example 2</div><p><strong>Input:</strong> <code>nums = [1,2,3,4]</code><br><strong>Output:</strong> <code>false</code><br><strong>Explanation:</strong> All four values are different.</p></div><div class="example"><div class="label">Example 3</div><p><strong>Input:</strong> <code>nums = [1,1,1,3,3,4,3,2,4,2]</code><br><strong>Output:</strong> <code>true</code><br><strong>Explanation:</strong> Several values repeat.</p></div><details class="deepdive" open><summary>📖 Example breakdown (Example 1), step by step</summary><ul><li>Read <code>1</code>, <code>2</code>, <code>3</code>: each is new.</li><li>Read <code>1</code> again: it is already on our list, so a duplicate exists.</li><li><strong>Result:</strong> <code>true</code> ✅ (the expected output of Example 1)</li></ul></details><h3>⚠️ Constraints</h3><ul><li><code>1 &lt;= nums.length &lt;= 10<sup>5</sup></code></li><li><code>-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></code></li></ul><p class="skip">Constraints are written from memory of the problem: check the official page if you need to be sure.</p></section>
+<section class="block" id="think"><h2><span class="num">3</span> 🧠 How to Think About It (in Easy Words)</h2><div class="callout life">Imagine checking a class register for two students with the same roll number. You could compare every pair (slow), you could <strong>sort</strong> the numbers so twins stand next to each other, or you could keep a <strong>notebook of numbers already seen</strong> and shout as soon as one appears again. The notebook (a hash set) is the fastest.</div><p>Below you will find <strong>3 approaches</strong>, from the simplest to the best. Each has the idea in plain words, its speed and memory cost, code in <strong>C++, Java and Python</strong> (click the tabs; your choice is remembered) and a <strong>dry run</strong> on a small input.</p></section>
+<section class="block" id="approach-1"><h2><span class="num">4</span> 🚀 Approach 1: Brute Force: Compare Every Pair</h2><p class="meta"><span class="level">Brute force</span></p><h3>💡 Intuition</h3><p>For every pair of positions <code>i &lt; j</code> check whether <code>nums[i] == nums[j]</code>.</p><div class="callout life">Every child shakes hands with every other child to ask 'is your number mine too?'.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Loop over every index <code>i</code>.</li><li>Loop over every later index <code>j</code>.</li><li>If the two values are equal, return <code>true</code>.</li><li>If no pair matches, return <code>false</code>.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n<sup>2</sup>)</td><td>there are about n * (n - 1) / 2 pairs</td></tr><tr><td>Space</td><td>O(1)</td><td>only loop indices</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>No extra memory.</td><td>About 5 billion comparisons for n = 100,000.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    bool containsDuplicate(vector&lt;int&gt;&amp; nums) {
+        int n = nums.size();
+        for (int i = 0; i &lt; n; i++)
+            for (int j = i + 1; j &lt; n; j++)
+                if (nums[i] == nums[j]) return true;           // found twins
+        return false;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        for (int i = 0; i &lt; nums.length; i++)
+            for (int j = i + 1; j &lt; nums.length; j++)
+                if (nums[i] == nums[j]) return true;           // found twins
+        return false;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def containsDuplicate(self, nums: List[int]) -&gt; bool:
+        n = len(nums)
+        for i in range(n):
+            for j in range(i + 1, n):
+                if nums[i] == nums[j]:                  # found twins
+                    return True
+        return False</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>nums = [1,2,3,1]</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>i</th><th>j</th><th>compare</th><th>result</th></tr><tr><td>0</td><td>1</td><td>1 vs 2</td><td>differ</td></tr><tr><td>0</td><td>2</td><td>1 vs 3</td><td>differ</td></tr><tr><td>0</td><td>3</td><td>1 vs 1</td><td>equal: return true</td></tr></table></div><p><strong>Result:</strong> <code>true</code></p></details></section>
+<section class="block" id="approach-2"><h2><span class="num">5</span> 🚀 Approach 2: Sort, Then Compare Neighbours</h2><p class="meta"><span class="level">Optimized</span></p><h3>💡 Intuition</h3><p>Sort the numbers. Equal numbers become neighbours, so one pass over neighbouring pairs is enough.</p><div class="callout life">Line the children up by roll number: twins must stand side by side.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Sort the array.</li><li>Compare each element with the one before it.</li><li>Equal neighbours: return <code>true</code>; otherwise <code>false</code> at the end.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n log n)</td><td>sorting costs O(n log n), the scan O(n)</td></tr><tr><td>Space</td><td>O(1) extra (the sort may use some)</td><td>in-place sort</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>Little extra memory.</td><td>Changes the input order; sorting is slower than hashing.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    bool containsDuplicate(vector&lt;int&gt;&amp; nums) {
+        sort(nums.begin(), nums.end());
+        for (size_t i = 1; i &lt; nums.size(); i++)
+            if (nums[i] == nums[i - 1]) return true;           // equal neighbours
+        return false;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        Arrays.sort(nums);
+        for (int i = 1; i &lt; nums.length; i++)
+            if (nums[i] == nums[i - 1]) return true;           // equal neighbours
+        return false;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def containsDuplicate(self, nums: List[int]) -&gt; bool:
+        nums.sort()
+        for i in range(1, len(nums)):
+            if nums[i] == nums[i - 1]:                  # equal neighbours
+                return True
+        return False</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>nums = [1,2,3,1]</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>i</th><th>sorted array</th><th>compare</th><th>result</th></tr><tr><td>1</td><td>[1, 1, 2, 3]</td><td>nums[1]=1 vs nums[0]=1</td><td>equal: return true</td></tr></table></div><p><strong>Result:</strong> <code>true</code></p></details></section>
+<section class="block" id="approach-3"><h2><span class="num">6</span> 🚀 Approach 3: Hash Set of Numbers Seen (Most Optimized)</h2><p class="meta"><span class="level">Most optimized</span></p><h3>💡 Intuition</h3><p>Walk once through the array. If the current number is already in a hash set, answer <code>true</code>; otherwise add it.</p><div class="callout life">A doorman with a guest list: the moment a name is already on it, ring the bell.</div><h3>🪜 Algorithm, Step by Step</h3><ol><li>Make an empty hash set.</li><li>For each number: if it is in the set, return <code>true</code>.</li><li>Otherwise add it.</li><li>After the loop return <code>false</code>.</li></ol><h3>⏱️ Complexity</h3><table class=""><tr><th></th><th>Cost</th><th>Why</th></tr><tr><td>Time</td><td>O(n) on average</td><td>each number is looked up and inserted once, O(1) on average</td></tr><tr><td>Space</td><td>O(n)</td><td>up to n numbers stored</td></tr></table><table class=""><tr><th>Good side</th><th>Weak side</th></tr><tr><td>One pass and can stop early.</td><td>Uses memory for the set.</td></tr></table><h3>💻 Code</h3><div class="code-box"><div class="lang-tabs"><button data-lang="cpp">C++</button><button data-lang="java">Java</button><button data-lang="py">Python</button><button class="copy">Copy</button></div><pre class="lang-code" data-lang="cpp"><code>class Solution {
+public:
+    bool containsDuplicate(vector&lt;int&gt;&amp; nums) {
+        unordered_set&lt;int&gt; seen;
+        for (int x : nums) {
+            if (!seen.insert(x).second) return true;           // insert fails: x was already there
+        }
+        return false;
+    }
+};</code></pre><pre class="lang-code" data-lang="java"><code>class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+        for (int x : nums) {
+            if (!seen.add(x)) return true;                     // add returns false: x was already there
+        }
+        return false;
+    }
+}</code></pre><pre class="lang-code" data-lang="py"><code>class Solution:
+    def containsDuplicate(self, nums: List[int]) -&gt; bool:
+        seen = set()
+        for x in nums:
+            if x in seen:                               # already on the list
+                return True
+            seen.add(x)
+        return False</code></pre></div><details class="deepdive" open><summary>🔍 Step-by-step dry run (table written by hand; final result checked by running the Python code)</summary><p><strong>Sample:</strong> <code>nums = [1,2,3,1]</code></p><div style="overflow-x:auto"><table class="trace-table"><tr><th>x</th><th>seen before this step</th><th>action</th></tr><tr><td>1</td><td>{}</td><td>add 1</td></tr><tr><td>2</td><td>{1}</td><td>add 2</td></tr><tr><td>3</td><td>{1, 2}</td><td>add 3</td></tr><tr><td>1</td><td>{1, 2, 3}</td><td>already seen: return true</td></tr></table></div><p><strong>Result:</strong> <code>true</code></p></details></section>
+<section class="block" id="compare"><h2><span class="num">7</span> ⚖️ Comparing the Approaches</h2><table class=""><tr><th>Approach</th><th>Level</th><th>Time</th><th>Extra space</th></tr><tr><td>1. Brute Force: Compare Every Pair</td><td>Brute force</td><td>O(n<sup>2</sup>)</td><td>O(1)</td></tr><tr><td>2. Sort, Then Compare Neighbours</td><td>Optimized</td><td>O(n log n)</td><td>O(1) extra (the sort may use some)</td></tr><tr><td>3. Hash Set of Numbers Seen (Most Optimized)</td><td>Most optimized</td><td>O(n) on average</td><td>O(n)</td></tr></table><p><strong>Which one should I write in an interview?</strong> Say the simplest idea out loud first (it proves you understand the problem), then explain the improvement and write the best one you can explain clearly. The last approach here is <em>Hash Set of Numbers Seen (Most Optimized)</em>.</p></section>
+<section class="block" id="insights"><h2><span class="num">8</span> 🔑 Key Insights</h2><ul><li><strong>A set answers 'have I seen this?' instantly.</strong> That one idea powers many hashing problems.</li><li>With n = 100,000 distinct numbers the brute force makes 4,999,950,000 comparisons.</li><li>Trade-off: sorting saves memory but costs time; hashing saves time but costs memory.</li></ul></section>
+<section class="block" id="tests"><h2><span class="num">9</span> 🧪 Test Report (Run for Real)</h2><div class="callout warn"><strong>Not submitted to LeetCode.</strong> I cannot log in to or submit to LeetCode from here, so I cannot honestly say 'Accepted'. What I <em>can</em> say: every approach in every language was compiled and run on the same <strong>408 correctness tests</strong> plus 5 larger performance inputs, and these results are real.</div><ul><li>The tests include every example shown above, hand-made edge cases and generated inputs. The expected answers come from a separate Python reference, and on 408 of those tests a second, brute-force checker agreed with it.</li><li>Tools (30 November 2026, one Windows laptop): C++17 with g++ (Rev11, Built by MSYS2 project) 15.2.0, -std=c++17 -O2 -Wall -Wextra -static (no warnings); Java: javac 25.0.1, -Xlint:all (no warnings); Python 3.14.2.</li><li><strong>The tests can fail:</strong> to be sure the tests are not empty promises, I deliberately broke approach 3 so it never adds numbers to the set and the tests noticed: 101 of 408 tests failed (307 passed); the correct code passes all 408.</li><li>The code shown above is the <em>same text</em> that was tested: the test program is built from it automatically.</li></ul><table class=""><tr><th>Approach</th><th>C++ (tests passed)</th><th>Java (tests passed)</th><th>Python (tests passed)</th></tr><tr><td>1. Brute Force: Compare Every Pair</td><td><span class="pass">408/408</span><br><span class="skip">largest input size 20,000: 183.5 ms total, 2/2 ok</span></td><td><span class="pass">408/408</span><br><span class="skip">largest input size 20,000: 157.5 ms total, 2/2 ok</span></td><td><span class="pass">408/408</span><br><span class="skip">largest input size 2,000: 202.9 ms total, 1/1 ok</span></td></tr><tr><td>2. Sort, Then Compare Neighbours</td><td><span class="pass">408/408</span><br><span class="skip">largest input size 100,000: 42.8 ms total, 5/5 ok</span></td><td><span class="pass">408/408</span><br><span class="skip">largest input size 100,000: 188.3 ms total, 5/5 ok</span></td><td><span class="pass">408/408</span><br><span class="skip">largest input size 100,000: 110.3 ms total, 5/5 ok</span></td></tr><tr><td>3. Hash Set of Numbers Seen (Most Optimized)</td><td><span class="pass">408/408</span><br><span class="skip">largest input size 100,000: 109.5 ms total, 5/5 ok</span></td><td><span class="pass">408/408</span><br><span class="skip">largest input size 100,000: 94.8 ms total, 5/5 ok</span></td><td><span class="pass">408/408</span><br><span class="skip">largest input size 100,000: 54.9 ms total, 5/5 ok</span></td></tr></table><p>Large inputs that an approach is <em>too slow for by design</em> were not run for it: C++ approach 1 (above size 20,000); Java approach 1 (above size 20,000); Python approach 1 (above size 2,000).</p><p>Times are from one run each and include reading the input in that language: compare approaches <em>within one language</em>, not languages with each other, and do not read them as LeetCode runtimes.</p></section>
+<section class="block" id="mistakes"><h2><span class="num">10</span> ⚠️ Common Mistakes</h2><ul><li>Comparing an element with itself (start the inner loop at <code>i + 1</code>).</li><li>Forgetting that sorting changes the caller's array.</li><li>Counting every value first when you could stop at the first repeat.</li><li>Assuming small values and using an array as a table: values go up to 10<sup>9</sup>.</li></ul></section>
+<section class="block" id="related"><h2><span class="num">11</span> 🔭 Further Exploration: Related Problems</h2><ul><li><a href="../leetcode/0001-two-sum.html">LeetCode 1: Two Sum</a> <span class="skip">(solved on this site)</span></li><li><a href="0242-valid-anagram.html">LeetCode 242: Valid Anagram</a> <span class="skip">(solved on this site)</span></li><li><a href="0128-longest-consecutive-sequence.html">LeetCode 128: Longest Consecutive Sequence</a> <span class="skip">(solved on this site)</span></li><li>LeetCode 219: Contains Duplicate II</li></ul></section>
+<section class="block" id="references"><h2><span class="num">12</span> 🔗 References and Tags</h2><ul><li><strong>Official problem (exact wording):</strong> <a href="https://leetcode.com/problems/contains-duplicate/" target="_blank" rel="noopener">LeetCode 217. Contains Duplicate</a> <span class="skip">(not checked by script)</span></li><li><a href="https://en.wikipedia.org/wiki/Hash_table">Hash table (Wikipedia)</a></li></ul><p><strong>Tags:</strong> <span class="diff Easy">Easy</span> <span class="tg-chip">#Arrays &amp; Hashing</span><span class="tg-chip">#Array</span><span class="tg-chip">#Hash Table</span><span class="tg-chip">#Sorting</span></p><p class="skip">Company tags are not listed because they cannot be verified.</p></section>
+  </main>
+</div>
+<div class="page-nav"><a href="index.html">⬅ NeetCode list</a><a href="index.html">NeetCode list</a><a href="0242-valid-anagram.html">#2 Valid Anagram ➜</a></div>
+<script src="../leetcode/lc.js"></script>
+</body>
+</html>
