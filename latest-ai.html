@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latest AI Topics — What Is New and What Is Hype</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🆕</text></svg>">
+</head>
+<body>
+
+<header class="hero">
+  <div class="breadcrumb"><a href="index.html">🏠 Roadmap Home</a> / Latest AI Topics</div>
+  <h1>🆕 Latest AI Topics — What Is New, What Is Proven, What Is Hype</h1>
+  <p class="subtitle">
+    A dated snapshot (3 December 2026) of what matters in AI right now, in very easy words: how to read AI news without being fooled, the frontier model line-up, reasoning models and test-time compute (tested for real on two local models), METR's time-horizon trend, the measurement gap, small and open models, agents (the loop, MCP / A2A / AGENTS.md, computer use, coding agents, reliability and cost arithmetic, swarms, security), multimodal and generative media, chips and power, adoption and jobs, the EU AI Act changes, frontier safety, and a plan for what to learn.
+    Every fact is marked <strong>verified</strong> (primary page opened today), <strong>as reported</strong> (secondary, please re-check) or explanation; the experiments and calculations were really run on this laptop.
+    <strong>Last reviewed: 3 December 2026</strong> (this page ages fast: details will be history in months).
+  </p>
+  <div class="badge-row">
+    <span class="badge beginner">Beginner friendly</span>
+    <span class="badge intermediate">Intermediate concepts</span>
+    <span class="badge advanced">Advanced / Interview</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <nav class="toc">
+    <h3>On this page (38 sections)</h3>
+    <ol>
+      <li class="toc-part">Part A — How to Read AI News Without Getting Fooled</li>
+      <li><a href="#read-news">Why a 'Latest AI' Page Needs Rules</a></li>
+      <li><a href="#snapshot">The Snapshot: What Is Verified and What Is Reported</a></li>
+      <li><a href="#claims-check">Can You Trust a Benchmark Lead? (A Real Calculation)</a></li>
+      <li class="toc-part">Part B — Models and Capability</li>
+      <li><a href="#frontier-lineup">The Frontier Line-Up (December 2026)</a></li>
+      <li><a href="#reasoning-test-time">Reasoning Models and Test-Time Compute (Real Experiment)</a></li>
+      <li><a href="#time-horizons">How Long a Task Can an AI Finish? (METR, Verified)</a></li>
+      <li><a href="#measurement-gap">Capability Is Rising Faster Than We Can Measure It</a></li>
+      <li><a href="#small-models">Small and On-Device Models</a></li>
+      <li><a href="#open-weights">Open-Weight Models</a></li>
+      <li><a href="#efficiency-trends">Efficiency Tricks Behind the Progress</a></li>
+      <li><a href="#long-context-memory">Long Context and Memory</a></li>
+      <li class="toc-part">Part C — Agents: The Big Shift</li>
+      <li><a href="#agents-now">What Changed: From Chatbots to Agents</a></li>
+      <li><a href="#protocols">Standards for Agents: MCP, A2A, AGENTS.md</a></li>
+      <li><a href="#computer-use">Computer-Use and Browser Agents</a></li>
+      <li><a href="#coding-ai-rd">Coding Agents and AI Doing AI Research</a></li>
+      <li><a href="#agent-reliability">Why Long Tasks Are Hard: Small Errors Multiply</a></li>
+      <li><a href="#agent-cost">Why Agents Get Expensive: The Context Re-Read</a></li>
+      <li><a href="#swarms-judgment">Agent Swarms and the Judgment Gap</a></li>
+      <li><a href="#agent-security">Agent Security in One Page</a></li>
+      <li class="toc-part">Part D — Multimodal and Generative Media</li>
+      <li><a href="#multimodal-now">Models That See, Hear and Read Together</a></li>
+      <li><a href="#video-world-models">Video, Image and 'World' Models</a></li>
+      <li><a href="#voice-realtime">Voice and Real-Time Assistants</a></li>
+      <li class="toc-part">Part E — Compute, Cost and Society</li>
+      <li><a href="#chips-power">Chips and Power: The Physical Limits</a></li>
+      <li><a href="#cost-curve">The Falling Cost of a 'Smart' Answer</a></li>
+      <li><a href="#adoption-jobs">Adoption, Jobs and Who Benefits</a></li>
+      <li class="toc-part">Part F — Rules, Safety and Society</li>
+      <li><a href="#eu-ai-act">The EU AI Act and Its 2026 Changes</a></li>
+      <li><a href="#other-regulation">Rules Elsewhere (United States, India, and Others)</a></li>
+      <li><a href="#frontier-safety">Frontier Safety and Dangerous-Capability Evaluations</a></li>
+      <li><a href="#copyright-data">Copyright, Data and Consent</a></li>
+      <li class="toc-part">Part G — Your Plan</li>
+      <li><a href="#what-to-learn">What To Learn Now (If You Want an AI Career)</a></li>
+      <li><a href="#hype-vs-reality">Hype vs Reality: A Quick Filter</a></li>
+      <li><a href="#keep-up">How to Keep Up Without Drowning</a></li>
+      <li><a href="#project-ideas">Hands-On Ideas From This Page</a></li>
+      <li class="toc-part">Part H — Reference: Glossary, FAQ, Interview, Quiz, Resources</li>
+      <li><a href="#glossary">Mini Glossary</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#interview">Interview Questions and Answers</a></li>
+      <li><a href="#quiz">Quick Quiz</a></li>
+      <li><a href="#resources">Resources (Links Checked 3 Dec 2026)</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="part-divider"><h2>Part A — How to Read AI News Without Getting Fooled</h2></div>
+
+    <!-- 1 -->
+    <section class="block" id="read-news">
+      <h2><span class="num">1</span> Why a 'Latest AI' Page Needs Rules</h2>
+<div class="callout life"><strong>Picture:</strong> Weather news: a forecast for tomorrow can be wrong, last year's rainfall total is a fact. 'Latest AI' mixes both. Some items are measured facts; many are announcements, rumours, or marketing. A good reader sorts them before believing them.</div><p>This page is different from the others in this guide. The others teach ideas that stay true for years (attention, SQL, TCP). This one is about <strong>what is happening now</strong>, so it ages fast. Rules used here:</p><ul><li>Every fact is marked <strong>verified</strong> (I opened the primary page on 3 December 2026), <strong>as reported</strong> (seen only in news or blog summaries, so please re-check) or <strong>my explanation</strong> (an idea, not a claim about the world).</li><li>Numbers from companies about their own products are <em>claims</em>, not measurements.</li><li>Anything I could not check is said so. I would rather leave a gap than make something up.</li><li>Lasting ideas (test-time compute, agent reliability, measurement noise) were <strong>run for real</strong> on this laptop so that you can see them instead of just reading about them.</li></ul><table><tr><th>Source type</th><th>Examples</th><th>How much to trust</th></tr><tr><td>Primary and measured</td><td>a lab's own paper or model card, METR's evaluation post, a law's official text, official docs</td><td>highest, but read what exactly was measured and who did it</td></tr><tr><td>Independent evaluators</td><td>METR, Epoch AI, Stanford AI Index, academic papers</td><td>high; still check method and sample size</td></tr><tr><td>Quality journalism and analysts</td><td>major news, specialist newsletters</td><td>good for what happened; check numbers against the primary page</td></tr><tr><td>Trackers and aggregator blogs</td><td>'new models this month' lists, SEO blogs</td><td>useful to discover names; they often disagree (this page found conflicting dates and prices) so verify</td></tr><tr><td>Social media and hype threads</td><td>'this changes everything'</td><td>treat as a pointer, never as evidence</td></tr></table><div class="callout warn">Every dated item here is as of <strong>3 December 2026</strong>. If you read this later, treat the details as history and re-check them; the <em>method</em> of reading (Part A) and the demonstrations (Parts B-C) stay useful.</div>
+    </section>
+
+    <!-- 2 -->
+    <section class="block" id="snapshot">
+      <h2><span class="num">2</span> The Snapshot: What Is Verified and What Is Reported</h2>
+<div class="callout life"><strong>Picture:</strong> A museum label that says who measured the dinosaur bone and when, instead of just 'big'.</div><table><tr><th>Topic</th><th>What I could verify myself (primary)</th><th>What is only reported (secondary)</th></tr><tr><td>Anthropic model line-up</td><td>Anthropic's models page lists Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 as the current models</td><td>release dates and prices beyond that page</td></tr><tr><td>Capability trend</td><td>METR's 20 Nov 2026 post (time horizons doubling about every 3.6 months on its combined suite; judgment gap; swarms)</td><td>newspaper summaries of it</td></tr><tr><td>Agent standards</td><td>Linux Foundation press release of 9 Dec 2025 forming the Agentic AI Foundation (MCP, goose, AGENTS.md)</td><td>A2A joining that foundation in Aug 2026, governance changes in Oct 2026</td></tr><tr><td>Big-picture report</td><td>the Stanford AI Index 2026 exists (published 13 Apr 2026) and says capability is rising faster than our ability to measure and manage it</td><td>the individual numbers quoted in summaries</td></tr><tr><td>Other labs' models</td><td>nothing verified from their own pages today</td><td>OpenAI GPT-6.2 (Astra, Sol), Google Gemini 4 (Carbon, Hydrogen, Neon), Meta Muse Ember, Alibaba Qwen4-Max, Microsoft MAI models, all from one tracker blog; sources disagreed on dates and prices</td></tr><tr><td>Open weights</td><td>I run Qwen2.5 models locally for the demos (so these exist)</td><td>the 2026 releases of Qwen, DeepSeek, Mistral, GLM and others</td></tr><tr><td>Regulation</td><td>official EU AI Act site exists; detail below</td><td>the exact dates of the EU 'digital omnibus' changes</td></tr><tr><td>Chips and power</td><td>nothing primary</td><td>all vendor and analyst numbers</td></tr></table><h3>Good to know</h3><ul><li>The honest summary of the rest of this page: <strong>the direction is clear (models and agents keep improving, measurement lags, infrastructure and rules are racing to catch up); many exact details are not verified by me.</strong></li><li>To check any row yourself, start at the links in the <a href="#resources">resources</a>.</li></ul>
+    </section>
+
+    <!-- 3 -->
+    <section class="block" id="claims-check">
+      <h2><span class="num">3</span> Can You Trust a Benchmark Lead? (A Real Calculation)</h2>
+<div class="callout life"><strong>Picture:</strong> Two runners finish a race a hair apart. If the clock is only accurate to a second, nobody knows who won.</div><p>News often says 'Model A scores 82%, Model B 80%'. Whether that gap means anything depends on how many questions the test had. The program computes a 95% interval for each score (the Wilson interval).</p><details class="deepdive" open><summary>82% vs 80% on benchmarks of 100 to 20,000 questions (run for real)</summary><pre><code># &#x27;Model A scores 82%, model B 80%&#x27;: is that a real lead? Wilson 95% intervals for a benchmark of different sizes (real calculation).
+import math
+def wilson(k, n, z=1.96):
+    p = k / n; d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+print(&quot;benchmark size   A: 82%               B: 80%               overlap?&quot;)
+for n in (100, 500, 1000, 5000, 20000):
+    a = wilson(round(.82 * n), n); b = wilson(round(.80 * n), n)
+    print(f&quot;{n:12d}   {a[0]:.1%} - {a[1]:.1%}   {b[0]:.1%} - {b[1]:.1%}   {&#x27;yes&#x27; if a[0] &lt;= b[1] else &#x27;no&#x27;}&quot;)
+print(&quot;\nnote: this treats the two scores as independent; on the SAME questions a paired test (see the Evals guide) is sharper.&quot;)
+print(&quot;a 2-point gap on 100 questions is noise; on 20,000 questions the intervals separate.&quot;)
+
+# ----- Output (real run) -----
+# benchmark size   A: 82%               B: 80%               overlap?
+#          100   73.3% - 88.3%   71.1% - 86.7%   yes
+#          500   78.4% - 85.1%   76.3% - 83.3%   yes
+#         1000   79.5% - 84.3%   77.4% - 82.4%   yes
+#         5000   80.9% - 83.0%   78.9% - 81.1%   yes
+#        20000   81.5% - 82.5%   79.4% - 80.5%   no
+#
+# note: this treats the two scores as independent; on the SAME questions a paired test (see the Evals guide) is sharper.
+# a 2-point gap on 100 questions is noise; on 20,000 questions the intervals separate.</code></pre><p>With 100 questions the two intervals (73-88% and 71-87%) overlap almost completely: no lead. Even with 5,000 questions they still overlap; only at 20,000 questions do they separate (81.5-82.5% vs 79.4-80.5%). Many popular benchmarks have hundreds or a few thousand questions.</p></details><h3>Good to know</h3><ul><li>Ask three questions of any leaderboard claim: <strong>how many questions? who ran it? did the model see the questions in training?</strong> (see <a href="evals.html#contamination">Evals</a> for contamination).</li><li>On the same questions a paired test is sharper than this independent calculation (see the <a href="evals.html">Evals guide</a>).</li></ul>
+    </section>
+
+    <div class="part-divider"><h2>Part B — Models and Capability</h2></div>
+
+    <!-- 4 -->
+    <section class="block" id="frontier-lineup">
+      <h2><span class="num">4</span> The Frontier Line-Up (December 2026)</h2>
+<div class="callout life"><strong>Picture:</strong> A shop window with the newest phones. The names change every few months; what matters is what they can do and what they cost to run.</div><p><strong>Verified.</strong> Anthropic's models overview (docs, opened 3 Dec 2026) lists the current Claude models: <strong>Claude Fable 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5</strong>. It advises starting with Opus 5.5 for most work and using Fable 5.2 for demanding reasoning and long-horizon agentic work. (The sample code on this site uses the Opus and Sonnet ids.)</p><p><strong>As reported.</strong> A model-release tracker blog for November 2026 lists new models from other labs; another tracker and Wikipedia disagreed on some dates and one price, so only names are given and nothing here depends on them:</p><table><tr><th>Lab</th><th>Names reported for November 2026</th><th>Status in this guide</th></tr><tr><td>OpenAI</td><td>GPT-6.2 (Astra, Sol), Images 2.6, a limited 'GPT-6 Cyber'</td><td>reported only; METR's primary post does name 'GPT-6 Astra' as a model it tested</td></tr><tr><td>Google</td><td>Gemini 4 (Carbon, Hydrogen, Neon)</td><td>reported only</td></tr><tr><td>Meta</td><td>Muse Ember</td><td>reported only</td></tr><tr><td>Alibaba</td><td>Qwen4-Max</td><td>reported only</td></tr><tr><td>Microsoft</td><td>new MAI models</td><td>reported only</td></tr></table><h3>Good to know</h3><ul><li>Model families now come as a <strong>ladder</strong>: a big model for hard reasoning, a mid model for most work, a small fast model for cheap tasks. Choosing the right rung is a daily engineering decision (see <a href="llm.html">LLMs</a> and <a href="evals.html">Evals</a>).</li><li>Do not pick a model from a news list. Run <strong>your own</strong> test set on two or three candidates and compare quality, cost and speed.</li><li>One name appears in two independent places: METR evaluated Opus 5.5 and GPT-6 Astra in its November post, which is a reasonable sign that those two exist as public models.</li></ul>
+    </section>
+
+    <!-- 5 -->
+    <section class="block" id="reasoning-test-time">
+      <h2><span class="num">5</span> Reasoning Models and Test-Time Compute (Real Experiment)</h2>
+<div class="callout life"><strong>Picture:</strong> A student who must answer in one second guesses. Give the same student scrap paper (think step by step), or let five students solve it separately and vote (several tries), and the marks go up. The extra thinking costs time, not a bigger brain.</div><p>The biggest shift in recent models is <strong>spending more computation while answering</strong>, not only while training. This is called <strong>test-time compute</strong> or inference-time scaling. Two simple forms: (1) let the model write out its reasoning first; (2) <strong>self-consistency</strong>: sample several reasoning paths and take the most common final answer (majority vote). Today's 'reasoning models' are trained to do the first form much better, often with reinforcement learning on checkable problems (as reported by their makers).</p><p>We test the idea with two open models, Qwen2.5-0.5B and 3B, on <strong>40 made-up multi-step money and counting problems</strong> (answers computed by the program, so they are certain). Same questions, same parser, four ways of asking.</p><details class="deepdive" open><summary>40 problems: direct answer vs step by step vs majority vote (both models on the laptop GPU) (run for real)</summary><pre><code># &quot;Reasoning / test-time compute&quot;: does letting a model think longer or try several times help? Real test on 40 made-up multi-step problems.
+# Methods: direct answer, step-by-step (chain of thought), and majority vote over k sampled step-by-step answers.
+import gc, random, re, time
+from collections import Counter
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+dev = &quot;cuda&quot;
+rng = random.Random(11)
+probs = []
+while len(probs) &lt; 40:
+    a, b, c, d = rng.randint(3, 9), rng.randint(4, 15), rng.randint(2, 9), rng.randint(2, 20)
+    kind = rng.choice([0, 1, 2])
+    if kind == 0:
+        q = f&quot;Asha buys {a} notebooks at {b} rupees each, then a pen for {d} rupees. She pays with a {a*b+d+c*10} rupee bundle. How many rupees does she get back?&quot;
+        ans = c * 10
+    elif kind == 1:
+        q = f&quot;A box holds {a} packets and each packet has {b} biscuits. Ravi eats {d} biscuits and gives away {c} full packets. How many biscuits are left in the box?&quot;
+        ans = a * b - d - c * b if a * b - d - c * b &gt;= 0 else None
+    else:
+        q = f&quot;A train has {a} coaches with {b} seats each. At the first stop {d} passengers get on and fill seats, and at the second stop {c} get off. All seats were empty at the start. How many seats are still empty?&quot;
+        ans = a * b - d + c if 0 &lt;= a * b - d + c &lt;= a * b else None
+    if ans is not None:
+        probs.append((q, ans))
+probs = probs[:40]
+print(len(probs), &quot;problems; first one:&quot;, probs[0][0], &quot;-&gt; answer&quot;, probs[0][1])
+
+def parse(text):
+    m = re.findall(r&quot;answer\s*[:=]?\s*\**\s*(-?\d[\d,]*)&quot;, text, flags=re.I)
+    if m: return int(m[-1].replace(&quot;,&quot;, &quot;&quot;))
+    m = re.findall(r&quot;-?\d[\d,]*&quot;, text)
+    return int(m[-1].replace(&quot;,&quot;, &quot;&quot;)) if m else None
+
+def run(name):
+    tok = AutoTokenizer.from_pretrained(name, padding_side=&quot;left&quot;)
+    model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float16).to(dev).eval()
+    def chat(q, how):
+        inst = {&quot;direct&quot;: &quot;Reply with only the final number, nothing else.&quot;, &quot;cot&quot;: &quot;Think step by step, briefly. Finish with a line &#x27;Answer: &lt;number&gt;&#x27;.&quot;}[how]
+        return tok.apply_chat_template([{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: q + &quot;\n&quot; + inst}], tokenize=False, add_generation_prompt=True)
+    def gen(texts, n, sample, new):
+        enc = tok(texts, return_tensors=&quot;pt&quot;, padding=True).to(dev)
+        kw = dict(do_sample=True, temperature=0.7, top_p=1.0, top_k=0) if sample else dict(do_sample=False, temperature=None, top_p=None, top_k=None)
+        with torch.no_grad():
+            out = model.generate(**enc, max_new_tokens=new, num_return_sequences=n, pad_token_id=tok.eos_token_id, **kw)
+        return [tok.decode(o[enc.input_ids.shape[1]:], skip_special_tokens=True) for o in out]
+    torch.manual_seed(0); res = {}
+    t = time.time(); r = []
+    for i in range(0, 40, 20): r += gen([chat(q, &quot;direct&quot;) for q, _ in probs[i:i+20]], 1, False, 12)
+    res[&quot;direct&quot;] = (sum(parse(x) == a for x, (_, a) in zip(r, probs)), time.time() - t)
+    t = time.time(); r = []
+    for i in range(0, 40, 20): r += gen([chat(q, &quot;cot&quot;) for q, _ in probs[i:i+20]], 1, False, 220)
+    res[&quot;cot&quot;] = (sum(parse(x) == a for x, (_, a) in zip(r, probs)), time.time() - t)
+    K = 15; t = time.time(); samples = []
+    for i in range(0, 40, 5):
+        outs = gen([chat(q, &quot;cot&quot;) for q, _ in probs[i:i+5]], K, True, 220)
+        for j in range(5): samples.append([parse(x) for x in outs[j*K:(j+1)*K]])
+    ts = time.time() - t
+    for k in (1, 5, 15):
+        ok = 0
+        for s, (_, a) in zip(samples, probs):
+            votes = Counter(v for v in s[:k] if v is not None)
+            ok += bool(votes) and votes.most_common(1)[0][0] == a
+        res[f&quot;vote{k}&quot;] = (ok, ts * k / K)
+    single = sum(sum(v == a for v in s) for s, (_, a) in zip(samples, probs)) / (K * 40)
+    del model; gc.collect(); torch.cuda.empty_cache()
+    return res, single
+
+for name in [&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;, &quot;Qwen/Qwen2.5-3B-Instruct&quot;]:
+    res, single = run(name)
+    print(f&quot;\n{name}&quot;)
+    print(&quot;  method                         correct of 40   accuracy   GPU time&quot;)
+    labels = {&quot;direct&quot;: &quot;direct answer (greedy)&quot;, &quot;cot&quot;: &quot;step by step (greedy)&quot;, &quot;vote1&quot;: &quot;1 sampled step-by-step&quot;, &quot;vote5&quot;: &quot;majority of 5 samples&quot;, &quot;vote15&quot;: &quot;majority of 15 samples&quot;}
+    for k, (ok, sec) in res.items():
+        print(f&quot;  {labels[k]:30} {ok:8d}        {ok/40:6.0%}   {sec:6.1f} s&quot;)
+    print(f&quot;  average accuracy of ONE sampled attempt: {single:.0%}&quot;)
+
+# ----- Output (real run) -----
+# 40 problems; first one: A train has 6 coaches with 12 seats each. At the first stop 16 passengers get on and fill seats, and at the second stop 9 get off. All seats were empty at the start. How many seats are still empty? -&gt; answer 65
+#
+# Qwen/Qwen2.5-0.5B-Instruct
+#   method                         correct of 40   accuracy   GPU time
+#   direct answer (greedy)                1            2%      1.6 s
+#   step by step (greedy)                 2            5%     20.7 s
+#   1 sampled step-by-step               13           32%      7.3 s
+#   majority of 5 samples                13           32%     36.6 s
+#   majority of 15 samples               19           48%    109.8 s
+#   average accuracy of ONE sampled attempt: 26%
+#
+# Qwen/Qwen2.5-3B-Instruct
+#   method                         correct of 40   accuracy   GPU time
+#   direct answer (greedy)                2            5%      4.7 s
+#   step by step (greedy)                25           62%     47.0 s
+#   1 sampled step-by-step               27           68%     27.6 s
+#   majority of 5 samples                30           75%    137.8 s
+#   majority of 15 samples               35           88%    413.4 s
+#   average accuracy of ONE sampled attempt: 73%</code></pre><p><strong>3B model:</strong> answering directly (just the number) gets 2 of 40 right (5%); thinking step by step with greedy decoding gets 25 (62%); a single sampled step-by-step attempt averages 73%; the <strong>majority of 15 samples gets 35 of 40 (88%)</strong>. <strong>0.5B model:</strong> direct 1 of 40 and step-by-step 2 of 40 (greedy); but one sampled attempt averages 26%, and majority of 15 gets 19 of 40 (48%). The voting gain is real in both models, but note the odd detail for the 0.5B model: greedy step-by-step (5%) did <em>worse</em> than the average sampled attempt (26%): greedy decoding can lock into one bad chain, while sampling gives different tries. Time: the sampling times in the table are the 15-sample run scaled by k/15, so they are approximate.</p></details><div class="diagram-wrap"><svg viewBox="0 0 520 280" style="width:100%;max-width:520px" xmlns="http://www.w3.org/2000/svg"><line x1="60" y1="210" x2="500" y2="210" stroke="var(--card-border)"/><text x="54" y="214" text-anchor="end" font-size="11">0</text><line x1="60" y1="162" x2="500" y2="162" stroke="var(--card-border)"/><text x="54" y="166" text-anchor="end" font-size="11">10</text><line x1="60" y1="115" x2="500" y2="115" stroke="var(--card-border)"/><text x="54" y="119" text-anchor="end" font-size="11">20</text><line x1="60" y1="68" x2="500" y2="68" stroke="var(--card-border)"/><text x="54" y="72" text-anchor="end" font-size="11">30</text><line x1="60" y1="20" x2="500" y2="20" stroke="var(--card-border)"/><text x="54" y="24" text-anchor="end" font-size="11">40</text><rect x="82" y="200" width="66" height="10" rx="3" fill="var(--accent)" opacity="0.85"/><text x="115" y="196" text-anchor="middle" font-size="11">2</text><text x="115" y="226" text-anchor="middle" font-size="10.5">direct</text><rect x="192" y="91" width="66" height="119" rx="3" fill="var(--accent)" opacity="0.85"/><text x="225" y="86" text-anchor="middle" font-size="11">25</text><text x="225" y="226" text-anchor="middle" font-size="10.5">step by step</text><rect x="302" y="68" width="66" height="142" rx="3" fill="var(--accent)" opacity="0.85"/><text x="335" y="62" text-anchor="middle" font-size="11">30</text><text x="335" y="226" text-anchor="middle" font-size="10.5">vote of 5</text><rect x="412" y="44" width="66" height="166" rx="3" fill="var(--accent)" opacity="0.85"/><text x="445" y="39" text-anchor="middle" font-size="11">35</text><text x="445" y="226" text-anchor="middle" font-size="10.5">vote of 15</text><text transform="rotate(-90)" x="-115" y="16" text-anchor="middle" font-size="12" class="edge-label">correct of 40</text></svg><div class="diagram-caption">Fig 1 — Correct answers out of 40 for the 3B model, by method (real output above).</div></div><h3>Good to know</h3><ul><li><strong>Quality is bought with tokens and time.</strong> Voting over 15 samples cost about 15x the generation work of one sample (413 s vs 28 s for the 3B model in this run).</li><li>The effect depends on the model: when a model is right more often than any single wrong answer, voting helps; when it is mostly wrong in different ways, it helps less. The 0.5B model improved from 26% to 48%, the 3B model from 73% to 88%.</li><li>Real reasoning models fold this into one long, trained 'thinking' phase, with limits you can usually set (a thinking budget or effort level). For cost control and evaluation see <a href="evals.html">Evals</a> and <a href="mlops-llmops.html">MLOps &amp; LLMOps</a>.</li></ul><div class="callout warn">Honest limits: 40 problems of one made-up style, one prompt wording, one run per setting, two small models. The pattern (thinking and voting help, costing time) is the lesson, not the exact percentages. Problems are small arithmetic stories, not maths olympiads.</div>
+    </section>
+
+    <!-- 6 -->
+    <section class="block" id="time-horizons">
+      <h2><span class="num">6</span> How Long a Task Can an AI Finish? (METR, Verified)</h2>
+<div class="callout life"><strong>Picture:</strong> How far can a young cyclist ride before getting tired? A year ago it was to the corner shop. Now it is to the next village. 'Time horizon' measures how long a job (in human working time) an AI can complete with decent reliability.</div><p><strong>Verified</strong> (METR's post of 20 November 2026, opened on 3 Dec): on its combined task suites (TH1.1 + TH2), the length of task AI agents can complete is doubling <strong>roughly every 3.6 months</strong>. On a harder 'verifiable' subset the doubling looks faster, which could mean a recent speed-up hidden in the combined trend, 'but there are also other plausible explanations'. Their earlier 2025 work had found about seven months. METR also says models usually match or beat skilled humans on its coding and optimisation tasks, that the evidence is insufficient to rule out 'drastic AI R&amp;D acceleration in the next couple of years', and that they are very uncertain. Numbers like the confidence interval (about 2.1 to 4.9 months) come from secondary coverage of the post and should be checked there.</p><details class="deepdive" open><summary>What 'doubling every N months' implies if a trend simply continued (arithmetic, not a forecast) (run for real)</summary><pre><code># Compounding: what &#x27;doubles every N months&#x27; means. Arithmetic only: NOT a forecast. METR&#x27;s November 2026 post reports about 3.6 months on its combined suite
+# (and an earlier 2025 estimate of about 7 months); we just show what such rates would imply IF a trend simply continued.
+import math
+h0 = 2.0                      # a made-up starting horizon: tasks that take a person 2 hours
+print(&quot;starting horizon: %.0f hours (made up)\n&quot; % h0)
+print(&quot;doubling time    after 6 months   after 12 months   after 24 months   months to reach 40 hours (a work week)&quot;)
+for dt in (3.6, 7.0, 12.0):
+    row = [h0 * 2 ** (m / dt) for m in (6, 12, 24)]
+    need = dt * math.log2(40 / h0)
+    print(f&quot;{dt:5.1f} months   {row[0]:11.1f} h   {row[1]:13.1f} h   {row[2]:13.1f} h   {need:10.1f}&quot;)
+print(&quot;\nlesson: the doubling time matters more than the starting point, and the confidence interval on it is wide&quot;)
+print(&quot;(METR reports 3.61 months with a 95% interval of 2.08 to 4.94). Trends can bend, saturate or be artefacts of the tasks chosen.&quot;)
+
+# ----- Output (real run) -----
+# starting horizon: 2 hours (made up)
+#
+# doubling time    after 6 months   after 12 months   after 24 months   months to reach 40 hours (a work week)
+#   3.6 months           6.3 h            20.2 h           203.2 h         15.6
+#   7.0 months           3.6 h             6.6 h            21.5 h         30.3
+#  12.0 months           2.8 h             4.0 h             8.0 h         51.9
+#
+# lesson: the doubling time matters more than the starting point, and the confidence interval on it is wide
+# (METR reports 3.61 months with a 95% interval of 2.08 to 4.94). Trends can bend, saturate or be artefacts of the tasks chosen.</code></pre><p>Start from an imagined 2-hour horizon. Doubling every 3.6 months gives about 20 hours after a year and 203 hours after two; every 7 months, 6.6 and 21.5 hours; every 12 months, 4 and 8. The time to reach a 40-hour work week ranges from 15.6 months to 52 months depending only on the doubling time. This is why a few months' difference in the estimate matters so much, and why nobody should read these numbers as a prediction.</p></details><h3>Good to know</h3><ul><li><strong>Read carefully:</strong> a '50% time horizon' means the model succeeds about half the time on tasks that long. Real work needs much higher reliability (see <a href="#agent-reliability">agent reliability</a>).</li><li>METR's tasks are mostly software and research-style tasks with checkable results. They say the picture is different where judgment is needed (see <a href="#swarms-judgment">swarms and judgment</a>).</li><li>Trends can bend, saturate, or reflect which tasks were chosen. METR itself says measurement is getting harder.</li></ul><div class="callout warn">One organisation's measurement of selected tasks. It is evidence about a trend in a specific kind of work, not a statement that AI can do any job of that length.</div>
+    </section>
+
+    <!-- 7 -->
+    <section class="block" id="measurement-gap">
+      <h2><span class="num">7</span> Capability Is Rising Faster Than We Can Measure It</h2>
+<div class="callout life"><strong>Picture:</strong> A ruler that only goes up to 30 cm, used to measure something that is now a metre long. The ruler is fine; it is just too short.</div><p>Two independent primary sources say the same thing in different words:</p><ul><li><strong>Stanford AI Index 2026</strong> (published 13 April 2026, opened 3 Dec): capability is not plateauing; the report highlights a widening gap between how fast AI advances and our ability to measure and manage it. Summaries also quote adoption, investment and jobs numbers; those are given under <a href="#adoption-jobs">adoption and jobs</a> as reported.</li><li><strong>METR, November 2026</strong>: AI R&amp;D-relevant capabilities are 'improving rapidly and are getting harder to measure'. They had trouble finding humans who beat the frontier models on some tasks, and realistic evals are costly to build: in their data a doubling of a task's 'lifecycle cost' is about as hard for the agent as halving the time horizon.</li></ul><p><strong>What this means for you:</strong> old benchmarks saturate (every top model scores near 100%), new ones are expensive, and some are contaminated. Your own, private, task-specific evals matter more every year.</p><h3>Good to know</h3><ul><li>Read the <a href="evals.html">Evals guide</a> for how to build a small, trustworthy test set; the earlier section here shows why one-point leaderboard leads are noise.</li><li>When a headline says 'AI beats humans on X', ask: which humans (experts or average), how many tasks, what was the pass criterion, and was the test public?</li></ul>
+    </section>
+
+    <!-- 8 -->
+    <section class="block" id="small-models">
+      <h2><span class="num">8</span> Small and On-Device Models</h2>
+<div class="callout life"><strong>Picture:</strong> A pocket calculator vs a supercomputer: for most daily sums the calculator is enough, and it works without Wi-Fi.</div><p>One strong trend is <strong>smaller models that are good enough</strong>: better training data, distillation from big models, and quantisation make 0.5B-8B models useful for classification, extraction, routing and simple chat, on a laptop or phone. The demo above is itself an example: a 0.5B and a 3B model, both running locally on this laptop's GPU.</p><table><tr><th>Question</th><th>Small model (0.5B-8B)</th><th>Large frontier model</th></tr><tr><td>Cost per request</td><td>tiny (can be free on your own hardware)</td><td>much higher</td></tr><tr><td>Speed</td><td>fast, low latency</td><td>slower, especially with long reasoning</td></tr><tr><td>Privacy</td><td>data can stay on the device</td><td>usually sent to a provider</td></tr><tr><td>Hard multi-step reasoning</td><td>weak (our 0.5B model: 26% per attempt vs 73% for 3B on the same problems)</td><td>strongest</td></tr><tr><td>Best use</td><td>narrow, well-tested tasks; first-pass routing</td><td>hard, open-ended tasks; agents</td></tr></table><h3>Good to know</h3><ul><li>Rule of thumb used by many teams (my summary, not a law): <strong>route</strong> easy requests to a small model and escalate hard ones. See the <a href="projects/llm-router.html">LLM router project</a> on this site, which measured exactly this trade-off with local models.</li><li>Memory just for weights: about 2 GB for a 1B model in fp16, 0.5 GB in 4-bit (see <a href="transformers.html#params-size">Transformers: parameter counting</a> and <a href="transformers.html#quantization">quantisation</a>).</li></ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="block" id="open-weights">
+      <h2><span class="num">9</span> Open-Weight Models</h2>
+<div class="callout life"><strong>Picture:</strong> A restaurant that publishes its recipe book (weights) but not always the farm's list of ingredients (training data). You can cook at home, change the recipe, and check what is inside, within the licence.</div><p><strong>As reported</strong> (secondary roundups for the first half of 2026; verify on each model's own page): Alibaba's Qwen shipped frequent releases (Qwen 3.5 in February, Qwen 3.6 in April), DeepSeek released a V4 preview in April, Mistral Small 4 (a mixture-of-experts model, Apache 2.0) in March, and one June ranking placed GLM 5.2 first among open-weight models on an index by Artificial Analysis. Meta's Llama was described as slowing. Another source in this list is a Sebastian Raschka article on ten open architectures from January and February 2026.</p><h3>Good to know</h3><ul><li>'Open weights' is <strong>not</strong> the same as 'open source': check the licence (commercial use, size limits) and whether training data and code are published.</li><li>Open models matter because you can run them privately, fine-tune them and inspect them (as we did in the <a href="transformers.html#inspect-qwen">Transformers guide</a>), and because they keep prices down.</li><li>Rankings change monthly. For a live view use model hubs and independent leaderboards, and always re-test on your task.</li></ul><div class="callout warn">Everything in the first paragraph is secondary reporting I did not verify against each lab's page. Use it to know what to look up, not as a fact sheet.</div>
+    </section>
+
+    <!-- 10 -->
+    <section class="block" id="efficiency-trends">
+      <h2><span class="num">10</span> Efficiency Tricks Behind the Progress</h2>
+<div class="callout life"><strong>Picture:</strong> Cars did not only get bigger engines; they got better fuel use, lighter bodies and smarter gearboxes.</div><table><tr><th>Trick</th><th>What it does</th><th>Where to learn it here</th></tr><tr><td>Mixture of experts</td><td>many specialist sub-networks, few used per token: more knowledge per unit of compute</td><td><a href="transformers.html#moe">Transformers: MoE</a></td></tr><tr><td>Grouped-query attention, KV-cache tricks</td><td>smaller memory per long conversation</td><td><a href="transformers.html#gqa">Transformers: GQA</a></td></tr><tr><td>FlashAttention and fused kernels</td><td>less memory traffic, same answers</td><td><a href="transformers.html#flash-attention">Transformers: FlashAttention</a></td></tr><tr><td>Quantisation</td><td>fewer bits per weight</td><td><a href="transformers.html#quantization">Transformers: quantisation</a></td></tr><tr><td>Distillation and better data</td><td>small models learn from big ones and from cleaner text</td><td><a href="llm.html">LLMs</a></td></tr><tr><td>Speculative decoding, batching</td><td>serve more users per GPU</td><td><a href="transformers.html#serving">Transformers: serving</a></td></tr><tr><td>Test-time compute</td><td>buy accuracy with extra thinking only when needed</td><td><a href="#reasoning-test-time">above</a></td></tr></table><h3>Good to know</h3><ul><li>Most 'new model' progress is a <em>stack</em> of such steps, not one breakthrough.</li></ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="block" id="long-context-memory">
+      <h2><span class="num">11</span> Long Context and Memory</h2>
+<div class="callout life"><strong>Picture:</strong> A very long table versus a good filing cabinet. Spreading all your papers on a giant table (long context) helps, but finding the right page still needs a good index (retrieval and memory).</div><p>Models accept longer inputs every year, and products add <strong>memory</strong> (notes saved between chats) and <strong>retrieval</strong>. Cost and quality still depend on how you use the window: long inputs cost more (the KV cache and attention grow, see <a href="transformers.html#attention-cost">Transformers</a>), and models can use information in the middle of a very long input less reliably than at the start or end (as reported in studies). METR's post also lists continual learning (a model that keeps learning from experience) as an open capability question.</p><h3>Good to know</h3><ul><li>Practical rule: <strong>retrieve what is needed instead of pasting everything</strong> (see <a href="rag.html">RAG</a>); summarise old conversation turns; keep the key facts at the start or end.</li><li>Prompt caching in APIs makes a repeated long prefix much cheaper to read again (see the agent cost demo below).</li></ul>
+    </section>
+
+    <div class="part-divider"><h2>Part C — Agents: The Big Shift</h2></div>
+
+    <!-- 12 -->
+    <section class="block" id="agents-now">
+      <h2><span class="num">12</span> What Changed: From Chatbots to Agents</h2>
+<div class="callout life"><strong>Picture:</strong> A chatbot is a clever person you phone for advice. An agent is that person sitting at your computer, with your permission, opening files, running tests and sending the report. Same brain, now with hands.</div><p>An <strong>AI agent</strong> is a model in a loop: it reads a goal, decides an action (search, run code, call a tool), sees the result, and repeats until done or stopped. The brain is a language model; the new part is the <strong>loop, the tools and the permissions</strong>.</p><div class="diagram-wrap"><svg viewBox="0 0 720 214" style="width:100%;max-width:720px" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrLt2_arrow" markerWidth="10" markerHeight="10" refX="9" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8" fill="none" stroke="var(--accent)" stroke-width="1.5"/></marker><marker id="arrLt2_tri" markerWidth="12" markerHeight="12" refX="11" refY="5" orient="auto"><path d="M0,0 L11,5 L0,10 Z" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="1.5"/></marker><marker id="arrLt2_dia" markerWidth="16" markerHeight="12" refX="15" refY="5" orient="auto-start-reverse"><path d="M1,5 L8,0 L15,5 L8,10 Z" fill="var(--accent)" stroke="var(--accent)"/></marker><marker id="arrLt2_diah" markerWidth="16" markerHeight="12" refX="15" refY="5" orient="auto-start-reverse"><path d="M1,5 L8,0 L15,5 L8,10 Z" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="1.5"/></marker></defs><line x1="105" y1="78" x2="150" y2="78" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrLt2_arrow)"/><line x1="280" y1="78" x2="330" y2="78" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrLt2_arrow)"/><line x1="480" y1="78" x2="530" y2="78" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrLt2_arrow)"/><line x1="530" y1="78" x2="280" y2="78" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrLt2_arrow)"/><text class="edge-label" x="405" y="73" text-anchor="middle">repeat</text><line x1="276" y1="106" x2="350" y2="140" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrLt2_arrow)"/><rect class="box" x="5" y="50" width="100" height="56" rx="9"/><text x="55" y="75" text-anchor="middle" font-size="12">Goal</text><text x="55" y="89" text-anchor="middle" font-size="10" class="edge-label">from the user</text><rect class="box-hl" x="150" y="50" width="130" height="56" rx="9"/><text x="215" y="75" text-anchor="middle" font-size="12">Model</text><text x="215" y="89" text-anchor="middle" font-size="10" class="edge-label">decide next step</text><rect class="box" x="330" y="50" width="150" height="56" rx="9"/><text x="405" y="75" text-anchor="middle" font-size="12">Tool call</text><text x="405" y="89" text-anchor="middle" font-size="10" class="edge-label">search, code, files, API</text><rect class="box" x="530" y="50" width="150" height="56" rx="9"/><text x="605" y="75" text-anchor="middle" font-size="12">Result</text><text x="605" y="89" text-anchor="middle" font-size="10" class="edge-label">goes back into context</text><rect class="box-final" x="330" y="140" width="150" height="50" rx="9"/><text x="405" y="162" text-anchor="middle" font-size="12">Done?</text><text x="405" y="176" text-anchor="middle" font-size="10" class="edge-label">check, then answer</text></svg><div class="diagram-caption">Fig 2 — The agent loop. The model decides, tools act, results go back in.</div></div><p>Deep guides on this site: <a href="ai-agents.html">AI Agents &amp; Agentic AI</a>, <a href="mcp.html">MCP</a>, <a href="langchain.html">LangChain &amp; LangGraph</a>.</p><h3>Good to know</h3><ul><li>Newer in 2025-2026 (as widely reported): longer-running agents, coding agents that work in a repository, agents that use a computer screen, and agents that call other agents.</li><li>More autonomy means more ways to go wrong (cost, mistakes, security). The next sections measure two of those with real arithmetic.</li></ul>
+    </section>
+
+    <!-- 13 -->
+    <section class="block" id="protocols">
+      <h2><span class="num">13</span> Standards for Agents: MCP, A2A, AGENTS.md</h2>
+<div class="callout life"><strong>Picture:</strong> USB-C for AI. Before it, every device had its own plug. A shared plug lets any tool work with any agent.</div><p><strong>Verified</strong> (Linux Foundation press release, 9 December 2025): the Linux Foundation formed the <strong>Agentic AI Foundation (AAIF)</strong> with founding project contributions from Anthropic (<strong>Model Context Protocol, MCP</strong>), Block (<strong>goose</strong>, a local-first agent framework) and OpenAI (<strong>AGENTS.md</strong>, a plain file that gives coding agents project-specific instructions).</p><p><strong>As reported:</strong> Axios (17 Aug 2026) said Google's <strong>Agent2Agent (A2A)</strong> protocol is moving to the same foundation; a Diginomica piece (Oct 2026) reported changed rules for accepting projects and working groups opened to non-members.</p><table><tr><th>Standard</th><th>Job</th><th>Analogy</th></tr><tr><td>MCP</td><td>connect an AI application to tools and data (files, databases, APIs)</td><td>the plug between a laptop and a printer</td></tr><tr><td>A2A</td><td>let independent agents talk to each other</td><td>a phone line between two assistants</td></tr><tr><td>AGENTS.md</td><td>tell a coding agent how your project works (commands, style, rules)</td><td>a note on the office door for new staff</td></tr></table><h3>Good to know</h3><ul><li>Why standards matter: you write a tool server once and many agents can use it; you can swap the model without rewriting integrations.</li><li>Security matters more with standards: an MCP server is code your agent trusts. Read the <a href="ai-security.html">AI Security guide</a> (prompt injection, tool poisoning, least privilege).</li></ul>
+    </section>
+
+    <!-- 14 -->
+    <section class="block" id="computer-use">
+      <h2><span class="num">14</span> Computer-Use and Browser Agents</h2>
+<div class="callout life"><strong>Picture:</strong> Instead of calling a restaurant's phone-order system (API), the agent walks in, reads the menu on the wall and points at the dish. It works anywhere a person can, but slower and more fragile.</div><p>Some agents operate software the way a person does: they read screenshots, move the pointer, click and type. This lets them use programs that have no API. <strong>As reported</strong> in summaries of the Stanford AI Index 2026, success on the OSWorld computer-use benchmark rose from about 12% to about 66% in a year; check the report's chapter for the exact figure and what was measured.</p><h3>Good to know</h3><ul><li>Trade-offs: slower and costlier than API calls, brittle when a page changes, and risky: the agent can click the wrong thing or read hidden instructions on a page (prompt injection).</li><li>Best practice: run in a sandbox or a separate account, require approval for payments and deletions, log every action.</li></ul><div class="callout warn">I did not test a computer-use agent for this page, so this section only explains the idea; the number is secondary.</div>
+    </section>
+
+    <!-- 15 -->
+    <section class="block" id="coding-ai-rd">
+      <h2><span class="num">15</span> Coding Agents and AI Doing AI Research</h2>
+<div class="callout life"><strong>Picture:</strong> A new colleague who has read every manual, types extremely fast, and sometimes confidently does the wrong thing. You still review the pull request.</div><p>Coding is where agents are most mature, because results are <strong>checkable</strong> (tests pass or fail). <strong>Verified</strong> from METR's November 2026 post: on its coding and optimisation tasks models usually match or outperform skilled humans, METR struggled to recruit humans who beat the frontier models, and the organisation says current public evidence cannot rule out drastic acceleration of AI research in the next couple of years. They define 'drastic' as capabilities improving so fast that humans can no longer meaningfully understand, assess and react to catastrophic risks.</p><h3>Good to know</h3><ul><li>The same post reports the models do worse where tasks need <em>judgment without clear feedback</em> (see <a href="#swarms-judgment">swarms and judgment</a>).</li><li>For you: coding agents are a great way to learn faster, but the skill that grows in value is <strong>specifying, testing and reviewing</strong>. Use tests as your safety net.</li><li>Project ideas on this site: the <a href="projects/mcp-agent.html">MCP agent</a> and <a href="projects/llm-router.html">LLM router</a> projects were built and measured with local models.</li></ul>
+    </section>
+
+    <!-- 16 -->
+    <section class="block" id="agent-reliability">
+      <h2><span class="num">16</span> Why Long Tasks Are Hard: Small Errors Multiply</h2>
+<div class="callout life"><strong>Picture:</strong> A relay race with 50 runners: if each drops the baton one time in ten, the chance the baton reaches the end is tiny, even though each runner is 'very reliable'.</div><p>If every step of an agent succeeds with probability <em>p</em>, a task of <em>n</em> steps succeeds with probability <em>p<sup>n</sup></em>. This is simple arithmetic and it explains a lot of agent behaviour.</p><details class="deepdive" open><summary>Success of an n-step task from per-step success (arithmetic), and what checks and retries do (run for real)</summary><pre><code># Why long agent tasks are hard: small per-step failure chances multiply. Pure arithmetic (an illustration, not a measurement of any product).
+print(&quot;per-step success   steps: 5      10      20      50     100&quot;)
+for p in (0.99, 0.97, 0.95, 0.90):
+    print(f&quot;      {p:.0%}          &quot; + &quot;  &quot;.join(f&quot;{p**n:6.1%}&quot; for n in (5, 10, 20, 50, 100)))
+print(&quot;\nretries and checks help: if each step can be checked and retried up to 3 times (a perfect checker is ASSUMED):&quot;)
+for p in (0.90, 0.80):
+    q = 1 - (1 - p) ** 3
+    print(f&quot;  raw step success {p:.0%} -&gt; with 3 tries {q:.1%}; over 50 steps {q**50:.1%} instead of {p**50:.2%}&quot;)
+print(&quot;\nthis is why agents are built with checks, tests, retries and human approval, and why &#x27;task length&#x27; is a key thing to measure.&quot;)
+
+# ----- Output (real run) -----
+# per-step success   steps: 5      10      20      50     100
+#       99%           95.1%   90.4%   81.8%   60.5%   36.6%
+#       97%           85.9%   73.7%   54.4%   21.8%    4.8%
+#       95%           77.4%   59.9%   35.8%    7.7%    0.6%
+#       90%           59.0%   34.9%   12.2%    0.5%    0.0%
+#
+# retries and checks help: if each step can be checked and retried up to 3 times (a perfect checker is ASSUMED):
+#   raw step success 90% -&gt; with 3 tries 99.9%; over 50 steps 95.1% instead of 0.52%
+#   raw step success 80% -&gt; with 3 tries 99.2%; over 50 steps 66.9% instead of 0.00%
+#
+# this is why agents are built with checks, tests, retries and human approval, and why &#x27;task length&#x27; is a key thing to measure.</code></pre><p>At 99% per step, 50 steps give 60.5%, 100 steps 36.6%. At 95% per step, 20 steps give 35.8% and 50 steps only 7.7%. At 90% per step, 50 steps are about 0.5%. Now allow up to three tries per step with a checker that reliably spots failure (<em>assumed perfect</em>): a raw 90% step becomes 99.9% and a 50-step task succeeds 95.1% of the time instead of 0.5%.</p></details><div class="diagram-wrap"><svg viewBox="0 0 620 300" style="width:100%;max-width:620px" xmlns="http://www.w3.org/2000/svg"><line x1="60" y1="240" x2="600" y2="240" stroke="var(--card-border)"/><text x="54" y="244" text-anchor="end" font-size="11">0</text><line x1="60" y1="185" x2="600" y2="185" stroke="var(--card-border)"/><text x="54" y="189" text-anchor="end" font-size="11">25</text><line x1="60" y1="130" x2="600" y2="130" stroke="var(--card-border)"/><text x="54" y="134" text-anchor="end" font-size="11">50</text><line x1="60" y1="75" x2="600" y2="75" stroke="var(--card-border)"/><text x="54" y="79" text-anchor="end" font-size="11">75</text><line x1="60" y1="20" x2="600" y2="20" stroke="var(--card-border)"/><text x="54" y="24" text-anchor="end" font-size="11">100</text><text x="60" y="258" text-anchor="middle" font-size="11">5</text><text x="195" y="258" text-anchor="middle" font-size="11">10</text><text x="330" y="258" text-anchor="middle" font-size="11">20</text><text x="465" y="258" text-anchor="middle" font-size="11">50</text><text x="600" y="258" text-anchor="middle" font-size="11">100</text><text x="330" y="288" text-anchor="middle" font-size="12" class="edge-label">number of steps</text><text transform="rotate(-90)" x="-130" y="16" text-anchor="middle" font-size="12" class="edge-label">success of whole task (%)</text><polyline points="60.0,30.8 195.0,41.1 330.0,60.0 465.0,106.9 600.0,159.5" fill="none" stroke="var(--accent-3)" stroke-width="2.5"/><circle cx="60.0" cy="30.8" r="3.5" fill="var(--accent-3)"/><circle cx="195.0" cy="41.1" r="3.5" fill="var(--accent-3)"/><circle cx="330.0" cy="60.0" r="3.5" fill="var(--accent-3)"/><circle cx="465.0" cy="106.9" r="3.5" fill="var(--accent-3)"/><circle cx="600.0" cy="159.5" r="3.5" fill="var(--accent-3)"/><text x="70" y="32" font-size="12" fill="var(--accent-3)" style="fill:var(--accent-3)">● 99%</text><polyline points="60.0,51.0 195.0,77.9 330.0,120.3 465.0,192.0 600.0,229.4" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="60.0" cy="51.0" r="3.5" fill="var(--accent)"/><circle cx="195.0" cy="77.9" r="3.5" fill="var(--accent)"/><circle cx="330.0" cy="120.3" r="3.5" fill="var(--accent)"/><circle cx="465.0" cy="192.0" r="3.5" fill="var(--accent)"/><circle cx="600.0" cy="229.4" r="3.5" fill="var(--accent)"/><text x="205" y="32" font-size="12" fill="var(--accent)" style="fill:var(--accent)">● 97%</text><polyline points="60.0,69.7 195.0,108.2 330.0,161.2 465.0,223.1 600.0,238.7" fill="none" stroke="var(--accent-4)" stroke-width="2.5"/><circle cx="60.0" cy="69.7" r="3.5" fill="var(--accent-4)"/><circle cx="195.0" cy="108.2" r="3.5" fill="var(--accent-4)"/><circle cx="330.0" cy="161.2" r="3.5" fill="var(--accent-4)"/><circle cx="465.0" cy="223.1" r="3.5" fill="var(--accent-4)"/><circle cx="600.0" cy="238.7" r="3.5" fill="var(--accent-4)"/><text x="340" y="32" font-size="12" fill="var(--accent-4)" style="fill:var(--accent-4)">● 95%</text><polyline points="60.0,110.2 195.0,163.2 330.0,213.2 465.0,238.9 600.0,240.0" fill="none" stroke="var(--accent-2)" stroke-width="2.5"/><circle cx="60.0" cy="110.2" r="3.5" fill="var(--accent-2)"/><circle cx="195.0" cy="163.2" r="3.5" fill="var(--accent-2)"/><circle cx="330.0" cy="213.2" r="3.5" fill="var(--accent-2)"/><circle cx="465.0" cy="238.9" r="3.5" fill="var(--accent-2)"/><circle cx="600.0" cy="240.0" r="3.5" fill="var(--accent-2)"/><text x="475" y="32" font-size="12" fill="var(--accent-2)" style="fill:var(--accent-2)">● 90%</text></svg><div class="diagram-caption">Fig 3 — Task success by number of steps for four per-step success rates (arithmetic above).</div></div><h3>Good to know</h3><ul><li>This is why good agents are built with <strong>tests, checkers, retries, short steps and human approval at risky points</strong>, and why 'doing a long task' is one of the hardest things to measure.</li><li>The perfect checker is the big assumption: many real checks are imperfect (and model judges can overrate outputs from similarly strong models, as METR reports). Evaluating the checker matters (<a href="evals.html">Evals</a>).</li></ul>
+    </section>
+
+    <!-- 17 -->
+    <section class="block" id="agent-cost">
+      <h2><span class="num">17</span> Why Agents Get Expensive: The Context Re-Read</h2>
+<div class="callout life"><strong>Picture:</strong> Re-reading a whole diary from page one every time before writing a new line. The diary grows, so each line costs more to write than the last.</div><p>At each step the model reads the whole conversation so far. If every step adds 1,500 tokens, step 30 reads 45,000 tokens, and the total tokens read grow roughly with the <em>square</em> of the number of steps. <strong>Prompt caching</strong> lets providers charge much less for the repeated prefix.</p><details class="deepdive" open><summary>A 30-step agent run: tokens read and cost with and without caching (ASSUMED prices) (run for real)</summary><pre><code># Why agent loops get expensive: every step re-reads the whole conversation so far. Token arithmetic with ASSUMED prices (not any vendor&#x27;s real prices).
+steps, new_per_step = 30, 1500        # 30 tool-using steps, each adds 1,500 tokens (tool output + reply)
+P_IN, P_CACHED, P_OUT = 3.0, 0.30, 15.0   # ASSUMED dollars per million tokens: input, cached input, output
+out_per_step = 300
+no_cache = cache = 0.0
+ctx = 2000                              # starting prompt
+for s in range(steps):
+    no_cache += ctx * P_IN / 1e6 + out_per_step * P_OUT / 1e6
+    # with prompt caching: the old context is read at the cached price, only the new part at the full price
+    cache += (ctx - new_per_step if s else 0) * P_CACHED / 1e6 + (new_per_step if s else ctx) * P_IN / 1e6 + out_per_step * P_OUT / 1e6
+    ctx += new_per_step
+print(f&quot;{steps} steps, context grows from 2,000 to {ctx:,} tokens&quot;)
+print(f&quot;total input tokens READ over the run: {sum(2000 + new_per_step * s for s in range(steps)):,} (the final context is only {ctx:,})&quot;)
+print(f&quot;cost without caching: ${no_cache:.2f}   with caching: ${cache:.2f}   (prices are assumed, the shape is the point)&quot;)
+print(&quot;doubling the number of steps roughly QUADRUPLES the tokens read, so keep contexts short, cache prefixes, and summarise old steps.&quot;)
+
+# ----- Output (real run) -----
+# 30 steps, context grows from 2,000 to 47,000 tokens
+# total input tokens READ over the run: 712,500 (the final context is only 47,000)
+# cost without caching: $2.27   with caching: $0.47   (prices are assumed, the shape is the point)
+# doubling the number of steps roughly QUADRUPLES the tokens read, so keep contexts short, cache prefixes, and summarise old steps.</code></pre><p>The context grows from 2,000 to 47,000 tokens, but the model <em>reads</em> 712,500 input tokens in total over the run. With the assumed prices ($3 / $0.30 cached / $15 per million), the run costs $2.27 without caching and $0.47 with it. The prices are invented for the demonstration; the shape (cost growing faster than the number of steps, caching cutting it a lot) is the lesson.</p></details><h3>Good to know</h3><ul><li>Ways to keep agents affordable: cache stable prefixes, summarise old steps, return short tool outputs, use a small model for easy steps, set step and budget limits.</li><li>Look at your own provider's price page for real numbers; they change often.</li></ul>
+    </section>
+
+    <!-- 18 -->
+    <section class="block" id="swarms-judgment">
+      <h2><span class="num">18</span> Agent Swarms and the Judgment Gap</h2>
+<div class="callout life"><strong>Picture:</strong> Ten students working on a puzzle with an answer key can try many ideas and check each one. On an essay with no answer key, ten students just produce ten opinions.</div><p><strong>Verified</strong> from METR's post: <strong>agent swarms</strong> (many agents working in parallel) seemed helpful on verifiable tasks with a clear metric and fast feedback, compared with simply trying k times and keeping the best; on their other tasks the effect was unclear or negative. On tasks that need choices <em>without</em> clear empirical feedback, AI agents appeared to have worse judgment than human experts, and in one task model judges overestimated the quality of output from a similarly strong or stronger model.</p><h3>Good to know</h3><ul><li>Lesson: parallelism and retries shine when there is an automatic <em>verifier</em> (tests, a score). Where the verifier is itself a model, treat its scores with suspicion and spot-check with humans.</li><li>This links to the LLM-judge section of the <a href="evals.html">Evals guide</a> (position bias, verbosity bias, weak judges).</li></ul>
+    </section>
+
+    <!-- 19 -->
+    <section class="block" id="agent-security">
+      <h2><span class="num">19</span> Agent Security in One Page</h2>
+<div class="callout life"><strong>Picture:</strong> Giving a helpful stranger the keys to your house, plus a note that says 'do whatever the notes on the fridge say'. If anyone can put a note on the fridge, the stranger is now working for them.</div><table><tr><th>Risk</th><th>What happens</th><th>Defence</th></tr><tr><td>Prompt injection</td><td>text in a web page, file or email contains instructions that the agent obeys</td><td>treat all tool output as untrusted data; separate instructions from data; confirmations for risky actions</td></tr><tr><td>Excessive permissions</td><td>the agent can delete or send more than it needs to</td><td>least privilege; read-only by default; separate test accounts</td></tr><tr><td>Malicious or buggy tool servers</td><td>a tool description or result steers the agent</td><td>pin versions, review servers, allow-lists</td></tr><tr><td>Secrets leakage</td><td>keys end up in logs or prompts</td><td>keep secrets out of the context; scoped, short-lived tokens</td></tr><tr><td>Runaway cost or loops</td><td>the agent keeps calling tools</td><td>step, time and money limits; kill switches</td></tr></table><h3>Good to know</h3><ul><li>Teaching defence only here; the full treatment, with simulations, is in the <a href="ai-security.html">AI Security guide</a>.</li></ul>
+    </section>
+
+    <div class="part-divider"><h2>Part D — Multimodal and Generative Media</h2></div>
+
+    <!-- 20 -->
+    <section class="block" id="multimodal-now">
+      <h2><span class="num">20</span> Models That See, Hear and Read Together</h2>
+<div class="callout life"><strong>Picture:</strong> A person who can read a menu, look at a photo of the dish and listen to the waiter at once, then answer one question that uses all three.</div><p>Most frontier models now accept <strong>text, images and often audio or documents</strong> in one conversation, because pictures and sounds are turned into tokens that the same transformer reads (see <a href="transformers.html#vit">Vision Transformers</a> and <a href="transformers.html#other-modalities">other modalities</a>). Everyday uses: read a chart or a handwritten note, explain a screenshot, extract fields from a scanned form, describe a photo for accessibility.</p><h3>Good to know</h3><ul><li>Treat extracted numbers from pictures as <em>needing a check</em>: models can misread small digits or misplace a row in a table. Validate with code where possible.</li><li>Vision basics and a hands-on tour: <a href="computer-vision.html">Computer Vision guide</a>.</li></ul>
+    </section>
+
+    <!-- 21 -->
+    <section class="block" id="video-world-models">
+      <h2><span class="num">21</span> Video, Image and 'World' Models</h2>
+<div class="callout life"><strong>Picture:</strong> A film studio on your laptop: you describe a scene and a draft appears. Looking good is not the same as obeying the laws of physics.</div><p>Generative models for images and video (mostly <strong>diffusion</strong> and related methods, often with a transformer inside) keep improving, and a research direction called <strong>world models</strong> tries to learn how scenes change over time so that agents and robots can plan. The terms and the product names move fast and I did not verify specific 2026 launches, so this section sticks to ideas.</p><table><tr><th>Idea</th><th>Plain meaning</th><th>Watch out for</th></tr><tr><td>Diffusion</td><td>start from noise, remove it step by step toward a picture</td><td>slow sampling; copies of training images; artefacts in hands, text and physics</td></tr><tr><td>Text-to-video</td><td>describe a clip, get frames</td><td>short clips, inconsistent objects over time</td></tr><tr><td>World model</td><td>predict what happens next in a scene</td><td>plausible-looking but wrong physics; hard to evaluate</td></tr><tr><td>Provenance (labels, watermarks, signatures)</td><td>mark generated media so people can tell</td><td>marks can be removed; detection is imperfect</td></tr></table><h3>Good to know</h3><ul><li>Generative media raises copyright, consent and misinformation issues (see <a href="#copyright-data">copyright and data</a> and <a href="ai-security.html">AI Security</a>).</li><li>See the <a href="genai.html">Generative AI guide</a> for diffusion basics.</li></ul>
+    </section>
+
+    <!-- 22 -->
+    <section class="block" id="voice-realtime">
+      <h2><span class="num">22</span> Voice and Real-Time Assistants</h2>
+<div class="callout life"><strong>Picture:</strong> Talking to a helpful friend on the phone instead of typing letters: the delay between speaking and hearing the answer matters as much as the answer.</div><p>Voice assistants chain (or merge) speech recognition, a language model and speech synthesis. The key engineering number is <strong>latency</strong>: people notice delays above roughly a second. Speech models of the Whisper type are encoder-decoder transformers (see <a href="transformers.html#other-modalities">Transformers</a>).</p><h3>Good to know</h3><ul><li>Voice adds risks: cloned voices used in scams, accents and languages handled unevenly, background noise. Keep humans in the loop for payments.</li><li>I did not benchmark a voice product for this page.</li></ul>
+    </section>
+
+    <div class="part-divider"><h2>Part E — Compute, Cost and Society</h2></div>
+
+    <!-- 23 -->
+    <section class="block" id="chips-power">
+      <h2><span class="num">23</span> Chips and Power: The Physical Limits</h2>
+<div class="callout life"><strong>Picture:</strong> A bigger kitchen needs a bigger gas pipe. Smarter cooks (models) are useless if the building cannot supply gas and cool the room.</div><p><strong>As reported</strong> (trade press and analyst notes, mid-2026; vendor numbers are claims): Nvidia says its Vera Rubin platform gives about ten times more performance per watt than Grace Blackwell, while a rack needs more power (reports quote about 225 kW per rack for a VR200 rack versus about 150 kW for the previous generation); future racks are discussed at 600 kW; Nvidia and Google are moving to 800-volt DC power; and an analyst note says the main bottleneck in many US regions is electricity <em>transmission</em>, not generation. Meta was reported as planning to use Vera Rubin in its data centres by 2027.</p><h3>Good to know</h3><ul><li>The honest summary: <strong>efficiency per token improves quickly, but total demand grows even faster</strong>, so electricity, cooling and grid connections have become a main limit on how fast AI can expand.</li><li>For you: watch <em>cost per task</em>, not just per token; shorter reasoning, caching and smaller models are the levers you control (see <a href="#agent-cost">agent cost</a>).</li></ul><div class="callout warn">All numbers in this section are secondary or vendor claims that I did not verify; figures differ between articles.</div>
+    </section>
+
+    <!-- 24 -->
+    <section class="block" id="cost-curve">
+      <h2><span class="num">24</span> The Falling Cost of a 'Smart' Answer</h2>
+<div class="callout life"><strong>Picture:</strong> Calculators once cost a month's salary; now they are free in every phone. The same story has been told about the price of a given level of AI quality.</div><p>The price to get a <em>fixed level of quality</em> has fallen sharply over recent years (cheaper small models, efficiency tricks, competition). At the same time, the best models and long reasoning cost more per task. So there are two curves: <strong>cheaper for yesterday's quality, more expensive for today's best</strong>.</p><h3>Good to know</h3><ul><li>I did not compile a price history here (prices change and differ by provider), so no table of prices is given. Use your provider's current price page.</li><li>A practical habit: calculate <strong>cost per successful task</strong> = (cost per attempt) / (success rate). A cheap model that fails often can cost more than a pricier one that rarely does.</li></ul>
+    </section>
+
+    <!-- 25 -->
+    <section class="block" id="adoption-jobs">
+      <h2><span class="num">25</span> Adoption, Jobs and Who Benefits</h2>
+<div class="callout life"><strong>Picture:</strong> A new machine arrives in a factory: first the experts use it, then everyone. Some jobs change shape, some entry-level tasks shrink first.</div><p>The Stanford AI Index 2026 (13 April 2026) is the place to read the numbers. <strong>As reported by summaries</strong> (verify against the report's chapters): generative AI reached about 53% global adoption within three years; the US lead over China's best model was about 2.7% as of March 2026; entry-level software developer employment for ages 22-25 fell about 20% in a year; summaries disagree on some definitions, so quote the report, not the summary. Stanford's own headline: capability is accelerating and reaching more people than ever, while measurement and management lag.</p><h3>Good to know</h3><ul><li>Pattern most analyses agree on (my summary): AI changes <em>tasks</em> inside jobs before it removes jobs; entry-level work that is routine and checkable is exposed first; people who can direct, test and review AI work gain value.</li><li>For a student: build projects that show you can <strong>specify, evaluate and debug</strong> AI systems (see <a href="#what-to-learn">your plan</a>).</li></ul>
+    </section>
+
+    <div class="part-divider"><h2>Part F — Rules, Safety and Society</h2></div>
+
+    <!-- 26 -->
+    <section class="block" id="eu-ai-act">
+      <h2><span class="num">26</span> The EU AI Act and Its 2026 Changes</h2>
+<div class="callout life"><strong>Picture:</strong> Traffic rules arriving in stages: first 'no driving drunk' (banned practices), then rules for big trucks (general-purpose models), later rules for special vehicles (high-risk systems). The start dates can be moved by new laws.</div><p>The <strong>EU AI Act</strong> sorts AI by risk: some practices are banned, 'high-risk' systems (for example in hiring, credit or critical infrastructure) need strict controls, general-purpose AI models have their own duties, and some systems only need transparency (for example telling people they are talking to an AI). Its obligations switch on in stages (the Act's text and the official site give the schedule; banned practices started in February 2025 and the general-purpose model duties in August 2025).</p><p><strong>As reported</strong> (law-firm and parliamentary summaries found on 3 Dec 2026): a 'digital omnibus' amends the timetable. A provisional agreement of 7 May 2026 would apply the standalone high-risk obligations from <strong>2 December 2027</strong> and those for AI embedded in regulated products from <strong>2 August 2028</strong>, and reinstates the duty to register systems in the EU database. One source warned that if the omnibus were not adopted in time the original dates would apply; earlier notes in this guide recorded it as in force since 27 July 2026, but my search today could not confirm the final adoption, so please check the official text.</p><h3>Good to know</h3><ul><li>Where to check: the official <a href="https://artificialintelligenceact.eu/">AI Act information site</a> and EUR-Lex for the final regulation.</li><li>Practical meaning for builders: know which risk class your system falls into; keep documentation, logs and evals (see <a href="evals.html">Evals</a>); label AI-generated content where required.</li><li>I am not a lawyer and this is not legal advice.</li></ul><div class="callout warn">Dates are the least stable fact on this page. Treat them as 'what was reported on 3 December 2026'.</div>
+    </section>
+
+    <!-- 27 -->
+    <section class="block" id="other-regulation">
+      <h2><span class="num">27</span> Rules Elsewhere (United States, India, and Others)</h2>
+<div class="callout life"><strong>Picture:</strong> Every country writes its own traffic code. Companies that sell everywhere must follow the strictest one they meet.</div><p>I searched for the current status of AI rules in the United States and India and <strong>found nothing I could verify</strong>, so I am not going to describe them from memory. What I can say safely: rules differ by country and often by state or sector (for example privacy, hiring, health and finance rules that already apply to AI), standards bodies publish voluntary frameworks, and procurement and export rules change quickly.</p><h3>Good to know</h3><ul><li>How to stay current: follow the official government and regulator pages for your country, plus a reputable law-firm tracker for your sector.</li><li>Design for <strong>explainability, logging, human oversight and data protection</strong>: these help under almost every regime.</li></ul>
+    </section>
+
+    <!-- 28 -->
+    <section class="block" id="frontier-safety">
+      <h2><span class="num">28</span> Frontier Safety and Dangerous-Capability Evaluations</h2>
+<div class="callout life"><strong>Picture:</strong> Crash-testing a new car before selling it, with extra tests for the scariest failures. The tests have to keep up with cars that keep getting faster.</div><p>Labs and independent groups test the strongest models for dangerous capabilities (for example help with cyber attacks, biology, or autonomous AI research) and publish <em>system cards</em> or evaluation reports. METR's November 2026 post is an example: it argues that evidence is currently insufficient to rule out drastic acceleration of AI R&amp;D within a couple of years, and that capabilities are getting harder to measure. The Stanford AI Index 2026 also highlights the gap between capability growth and our ability to measure and manage it.</p><h3>Good to know</h3><ul><li>What you can do as a builder: read the model card of any model you deploy, run your own safety and over-refusal tests (see <a href="evals.html">Evals</a>), and keep humans in charge of risky actions.</li><li>Both over-trust ('the benchmark says it is safe') and over-fear are mistakes; read the primary reports.</li></ul>
+    </section>
+
+    <!-- 29 -->
+    <section class="block" id="copyright-data">
+      <h2><span class="num">29</span> Copyright, Data and Consent</h2>
+<div class="callout life"><strong>Picture:</strong> A library lets you borrow books but not photocopy and sell them. Training on text and images from the internet raises the question of where borrowing ends.</div><p>Court cases, licensing deals, opt-out signals and new laws about training data and generated output are all still moving. I did not verify any specific 2026 ruling for this page, so none is stated.</p><h3>Good to know</h3><ul><li>Safe habits: know the licence of data and models you use, keep records of where data came from, avoid pasting private or confidential data into tools without a contract, and label generated media.</li><li>Provenance tools (labels and signatures for generated media) exist but are imperfect.</li></ul>
+    </section>
+
+    <div class="part-divider"><h2>Part G — Your Plan</h2></div>
+
+    <!-- 30 -->
+    <section class="block" id="what-to-learn">
+      <h2><span class="num">30</span> What To Learn Now (If You Want an AI Career)</h2>
+<div class="callout life"><strong>Picture:</strong> Learning to cook: knife skills and heat control first, fancy recipes later. The basics that stay useful when the trends change are the best investment.</div><table><tr><th>Priority</th><th>Skill</th><th>Why it lasts</th><th>Start here</th></tr><tr><td>1</td><td>Python, data handling, SQL, Git</td><td>every AI job uses them</td><td><a href="python.html">Python</a>, <a href="dbms.html">DBMS</a>, <a href="git-github.html">Git &amp; GitHub</a></td></tr><tr><td>2</td><td>How models work (transformers, training, tokens)</td><td>explains every new model</td><td><a href="transformers.html">Transformers</a>, <a href="llm.html">LLMs</a></td></tr><tr><td>3</td><td>Evals and statistics</td><td>the skill that is scarce: knowing if something really works</td><td><a href="evals.html">Evals</a></td></tr><tr><td>4</td><td>Retrieval, tools and agents</td><td>most products use them</td><td><a href="rag.html">RAG</a>, <a href="ai-agents.html">Agents</a>, <a href="mcp.html">MCP</a></td></tr><tr><td>5</td><td>Serving, cost and monitoring</td><td>turn demos into products</td><td><a href="mlops-llmops.html">MLOps &amp; LLMOps</a>, <a href="docker-kubernetes.html">Docker &amp; K8s</a></td></tr><tr><td>6</td><td>Security and safety</td><td>agents make mistakes costly</td><td><a href="ai-security.html">AI Security</a></td></tr><tr><td>7</td><td>Software engineering basics (testing, design, review)</td><td>the way to direct and check AI-written code</td><td><a href="system-design.html">System Design</a>, <a href="low-level-design.html">LLD</a></td></tr></table><h3>Good to know</h3><ul><li>Build 2-3 projects you can <em>measure</em> (a test set, a number, an honest failure list). The <a href="projects/llm-router.html">LLM router</a> and <a href="projects/mcp-agent.html">MCP agent</a> guides show how.</li><li>Models change every few months; this list changes slowly.</li></ul>
+    </section>
+
+    <!-- 31 -->
+    <section class="block" id="hype-vs-reality">
+      <h2><span class="num">31</span> Hype vs Reality: A Quick Filter</h2>
+<div class="callout life"><strong>Picture:</strong> A fishing net with big holes: it lets the small hype fish through and keeps the solid ones.</div><table><tr><th>Headline pattern</th><th>Ask</th><th>Typical honest answer</th></tr><tr><td>'Model X beats humans!'</td><td>which humans, how many tasks, who ran it, public test?</td><td>often experts on narrow checkable tasks, as METR's coding tasks</td></tr><tr><td>'Scores 82% vs 80%'</td><td>how many questions?</td><td>likely noise below a few thousand (see the calculation above)</td></tr><tr><td>'10x more efficient'</td><td>compared with what, whose measurement?</td><td>vendor claim; check independent tests</td></tr><tr><td>'Agents can now do weeks of work'</td><td>at what success rate, with what checks?</td><td>50% success is not 99% (see reliability)</td></tr><tr><td>'AI will take all the jobs / no jobs'</td><td>which tasks, which evidence?</td><td>tasks change first; entry-level routine work is exposed first (as reported)</td></tr><tr><td>'This changes everything'</td><td>what exactly changes for my work?</td><td>usually one tool or workflow</td></tr></table><h3>Good to know</h3><ul><li>The best defence is a habit: find the primary source, find the number, find who measured it.</li></ul>
+    </section>
+
+    <!-- 32 -->
+    <section class="block" id="keep-up">
+      <h2><span class="num">32</span> How to Keep Up Without Drowning</h2>
+<div class="callout life"><strong>Picture:</strong> Reading the newspaper once a week instead of watching the news all day.</div><ul><li>Pick <strong>3-5 primary sources</strong> and read them regularly: a lab's release notes you use, METR and Epoch AI for measurement, the Stanford AI Index yearly, one or two research newsletters.</li><li>Keep a small <strong>personal eval</strong> (20-50 tasks from your own work) and re-run it when a new model appears. Your numbers beat anyone's headline.</li><li>Once a quarter, re-read your own notes: what changed, what did not.</li><li>Prefer papers' abstracts and model cards to commentary; use trackers only to find names.</li><li>Ask 'what would change my mind?' before reading a claim.</li></ul><h3>Good to know</h3><ul><li>This page is dated 3 Dec 2026 on purpose. The habit above is how you refresh it.</li></ul>
+    </section>
+
+    <!-- 33 -->
+    <section class="block" id="project-ideas">
+      <h2><span class="num">33</span> Hands-On Ideas From This Page</h2>
+<div class="callout life"><strong>Picture:</strong> A workbook after the lesson: small, measurable and honest.</div><table><tr><th>Idea</th><th>What to build</th><th>What you learn</th></tr><tr><td>Test-time compute</td><td>re-run the voting experiment on your own 40 problems and a model you can run</td><td>voting vs cost, when it helps</td></tr><tr><td>Agent reliability</td><td>log a simple agent's step successes and compare with p^n</td><td>why checks and retries matter</td></tr><tr><td>Benchmark noise</td><td>take any public benchmark result and compute its interval</td><td>reading leaderboards</td></tr><tr><td>Personal eval</td><td>20-50 tasks from your own work, graded by a script plus spot checks</td><td>what 'better' means for you</td></tr><tr><td>Router</td><td>send easy questions to a small model and hard ones to a big one</td><td>cost vs quality (see the router project)</td></tr></table><h3>Good to know</h3><ul><li>All the code on this page runs offline on a laptop with a small GPU or a CPU (slower).</li></ul>
+    </section>
+
+    <div class="part-divider"><h2>Part H — Reference: Glossary, FAQ, Interview, Quiz, Resources</h2></div>
+
+    <!-- 34 -->
+    <section class="block" id="glossary">
+      <h2><span class="num">34</span> Mini Glossary</h2>
+<dl class="glossary"><dt>Frontier model</dt><dd>One of the most capable models available at a given time.</dd><dt>Open weights</dt><dd>Model parameters are downloadable; the licence says what you may do. Not the same as open source.</dd><dt>Reasoning model</dt><dd>A model trained to spend extra tokens thinking before answering.</dd><dt>Test-time compute</dt><dd>Computation spent while answering (longer reasoning, several tries) instead of during training.</dd><dt>Self-consistency / majority vote</dt><dd>Sample several answers and pick the most common.</dd><dt>Chain of thought</dt><dd>Writing out intermediate steps before the final answer.</dd><dt>Agent</dt><dd>A model in a loop that uses tools to reach a goal.</dd><dt>MCP</dt><dd>Model Context Protocol: a standard way to connect AI applications to tools and data.</dd><dt>A2A</dt><dd>Agent2Agent protocol: agents communicating with each other.</dd><dt>AGENTS.md</dt><dd>A file that gives coding agents project instructions.</dd><dt>AAIF</dt><dd>Agentic AI Foundation, under the Linux Foundation; hosts MCP, goose, AGENTS.md (and, as reported, A2A).</dd><dt>Computer-use agent</dt><dd>An agent that operates software through the screen like a person.</dd><dt>Time horizon</dt><dd>The length of task (in human time) an AI completes with a stated success rate; METR's measure.</dd><dt>Swarm</dt><dd>Many agents working in parallel on parts of a task.</dd><dt>Prompt caching</dt><dd>Cheaper re-reading of an unchanged prompt prefix.</dd><dt>Prompt injection</dt><dd>Hidden instructions in data that an agent mistakenly follows.</dd><dt>Distillation</dt><dd>Training a small model to imitate a bigger one.</dd><dt>Mixture of experts</dt><dd>A model with many experts, few used per token.</dd><dt>World model</dt><dd>A model that predicts how scenes or environments evolve.</dd><dt>Diffusion model</dt><dd>Generates images or video by removing noise step by step.</dd><dt>System card / model card</dt><dd>A document describing a model's abilities, tests and risks.</dd><dt>Contamination</dt><dd>Test questions present in training data.</dd><dt>Saturated benchmark</dt><dd>A test so easy that top models all score near the maximum.</dd><dt>Wilson interval</dt><dd>A confidence interval for a proportion, good for scores on small test sets.</dd><dt>AI Act</dt><dd>The EU law that regulates AI by risk level.</dd><dt>Digital omnibus</dt><dd>A package of EU amendments, including changes to the AI Act timetable.</dd></dl>
+    </section>
+
+    <!-- 35 -->
+    <section class="block" id="faq">
+      <h2><span class="num">35</span> FAQ</h2>
+<h3>Why does this page say 'as reported' so often?</h3><p>Because I could verify only a few primary pages on 3 Dec 2026, and news trackers disagreed with each other on dates and prices. 'As reported' tells you to check before relying on it.</p><h3>Which model is the best right now?</h3><p>There is no single answer. It depends on the task, cost, speed and privacy needs. Test two or three on your own examples.</p><h3>Are reasoning models always better?</h3><p>No. They help on multi-step problems and cost more time and tokens. For simple lookups or short answers they are wasteful. Our experiment: step-by-step thinking and voting raised accuracy on multi-step arithmetic, at 15x the compute for the 15-sample vote.</p><h3>Will agents replace programmers?</h3><p>Evidence on this page: agents match or beat skilled people on many checkable coding tasks (METR) but are weaker at judgment and at long, high-reliability tasks. The work shifts toward specifying, testing and reviewing.</p><h3>Is a bigger context window always better?</h3><p>No: cost grows, and quality in the middle of very long inputs can drop (as reported). Retrieve what you need.</p><h3>Where can I read the real numbers?</h3><p>METR's post, the Stanford AI Index report, model cards and the official regulation text: all linked under Resources.</p><h3>How often should I re-read this page?</h3><p>Treat it as dated 3 Dec 2026; check the linked primary sources for updates every few months.</p>
+    </section>
+
+    <!-- 36 -->
+    <section class="block" id="interview">
+      <h2><span class="num">36</span> Interview Questions and Answers</h2>
+<h3>Trends</h3><details class="quiz-item"><summary>What is test-time compute?</summary><p>Spending extra computation while answering, through longer reasoning or sampling several answers, to improve quality. Our experiment on 40 problems: 3B model 5% direct, 62% step by step, 88% with a 15-vote majority.</p></details><details class="quiz-item"><summary>What is self-consistency and when does it help?</summary><p>Sample several reasoning chains and take the most common answer. It helps when the model is right more often than any single wrong answer.</p></details><details class="quiz-item"><summary>What does 'time horizon doubling every 3.6 months' mean?</summary><p>METR measured that the length of tasks agents complete (at a stated success rate, such as 50%) doubled about every 3.6 months on its combined suites in its Nov 2026 post; it is a trend on selected tasks with wide uncertainty, not a law.</p></details><details class="quiz-item"><summary>Why is agent reliability hard?</summary><p>Per-step errors multiply: at 95% per step, a 20-step task succeeds about 36% of the time. Checks and retries help only if the checker is reliable.</p></details><details class="quiz-item"><summary>What are MCP and A2A?</summary><p>MCP connects AI applications to tools and data; A2A lets independent agents talk to each other. MCP, goose and AGENTS.md started the Agentic AI Foundation under the Linux Foundation in Dec 2025; A2A was reported to join in 2026.</p></details><h3>Judgment and critical reading</h3><details class="quiz-item"><summary>A vendor says its model scores 82% vs a rival's 80%. What do you ask?</summary><p>How many questions, who ran the test, whether the questions were seen in training, and whether the gap exceeds noise; at 100 questions the 95% intervals overlap almost completely.</p></details><details class="quiz-item"><summary>Why do agent loops get expensive?</summary><p>Each step re-reads the whole context; total tokens read grow about with the square of the steps. Caching and summarising reduce it.</p></details><details class="quiz-item"><summary>Why might an agent swarm not help?</summary><p>Swarms help when there is a clear verifier and fast feedback; without it, many agents produce many unverified opinions (METR).</p></details><details class="quiz-item"><summary>What is the judgment gap?</summary><p>METR reports agents seemed worse than human experts when choices had no clear empirical feedback; model judges overrated outputs from similarly strong models.</p></details><details class="quiz-item"><summary>How would you choose between a small and a large model?</summary><p>Build your own test set, measure quality, cost and latency, and route easy cases to the small model.</p></details>
+    </section>
+
+    <!-- 37 -->
+    <section class="block" id="quiz">
+      <h2><span class="num">37</span> Quick Quiz</h2>
+<details class="quiz-item"><summary>A 50-step agent task with 95% success per step succeeds about how often?</summary><p>About 7.7% (0.95^50).</p></details><details class="quiz-item"><summary>Name two ways to use more compute at answer time.</summary><p>Longer step-by-step reasoning and majority voting over several samples.</p></details><details class="quiz-item"><summary>Which is a primary source: a tracker blog or METR's own post?</summary><p>METR's own post.</p></details><details class="quiz-item"><summary>Which three projects started the Agentic AI Foundation?</summary><p>MCP, goose and AGENTS.md.</p></details><details class="quiz-item"><summary>True or false: 'open weights' always means 'open source'.</summary><p>False: check the licence and what is published.</p></details><details class="quiz-item"><summary>Why is a 2-point benchmark lead on 100 questions unreliable?</summary><p>The 95% intervals overlap almost completely: it is within noise.</p></details><details class="quiz-item"><summary>What does prompt caching save?</summary><p>The cost of re-reading an unchanged prompt prefix.</p></details><details class="quiz-item"><summary>What happened to the 0.5B model's greedy step-by-step score in our experiment?</summary><p>It was only 5% (2 of 40), worse than the 26% average of a single sampled attempt: greedy decoding can lock into one bad chain.</p></details>
+    </section>
+
+    <!-- 38 -->
+    <section class="block" id="resources">
+      <h2><span class="num">38</span> Resources (Links Checked 3 Dec 2026)</h2>
+<ul class="resources"><li><span class="tag article">article</span> <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, 20 Nov 2026: AI R&amp;D-relevant capabilities are improving rapidly and are getting harder to measure</a></li><li><span class="tag paper">paper</span> <a href="https://arxiv.org/abs/2503.14499">METR 2025: Measuring AI Ability to Complete Long Tasks (the original time-horizon paper)</a></li><li><span class="tag docs">docs</span> <a href="https://metr.org/">METR (independent evaluator)</a></li><li><span class="tag docs">docs</span> <a href="https://epoch.ai/">Epoch AI: data and analysis on AI trends</a></li><li><span class="tag docs">docs</span> <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford AI Index 2026 report</a></li><li><span class="tag article">article</span> <a href="https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report">Stanford HAI: 12 takeaways from the 2026 AI Index</a></li><li><span class="tag docs">docs</span> <a href="https://platform.claude.com/docs/en/about-claude/models/overview">Anthropic: Claude models overview</a></li><li><span class="tag article">article</span> <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">Linux Foundation: formation of the Agentic AI Foundation (9 Dec 2025)</a></li><li><span class="tag docs">docs</span> <a href="https://modelcontextprotocol.io/">Model Context Protocol</a></li><li><span class="tag docs">docs</span> <a href="https://a2a-protocol.org/latest/">Agent2Agent (A2A) protocol</a></li><li><span class="tag docs">docs</span> <a href="https://github.com/agentsmd/agents.md">AGENTS.md (GitHub)</a></li><li><span class="tag docs">docs</span> <a href="https://artificialintelligenceact.eu/">EU AI Act information site</a></li><li><span class="tag article">article</span> <a href="https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight">Sebastian Raschka: 10 open-weight architectures from Jan-Feb 2026</a></li><li><span class="tag article">article</span> <a href="https://openrouter.ai/blog/insights/the-open-weight-models-that-matter-june-2026/">OpenRouter: the open-weight models that matter (June 2026)</a></li><li><span class="tag video">video</span> <a href="https://www.youtube.com/results?search_query=METR+time+horizon+AI+agents+explained">YouTube search: METR time horizon explained</a></li></ul>
+    </section>
+  </main>
+</div>
+
+<div class="page-nav">
+  <a href="index.html">⬅ Back to Roadmap Home</a>
+  <a href="ai-agents.html">Related: AI Agents ➜</a>
+</div>
+
+</body>
+</html>
